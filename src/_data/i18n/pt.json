@@ -1,0 +1,42 @@
+{
+  "nav": {
+    "blog": "Blog",
+    "resume": "Currículo",
+    "contact": "Contato"
+  },
+  "home": {
+    "greeting": "Olá, eu sou",
+    "whatIDo": "O que eu faço",
+    "whatIUse": "O que eu uso",
+    "skillCategories": {
+      "language": "Linguagens",
+      "tool": "Ferramentas",
+      "database": "Bancos de dados"
+    },
+    "featuredProjects": "Projetos em destaque",
+    "viewCode": "Ver código",
+    "moreProjectsTitle": "Ficou curioso para ver mais?",
+    "moreProjectsDesc": "Veja mais projetos no meu perfil do GitHub.",
+    "viewGithub": "Ver no GitHub"
+  },
+  "blog": {
+    "heading": "Blog",
+    "noPosts": "Nenhum post ainda."
+  },
+  "contact": {
+    "heading": "Contato",
+    "intro": "Pode chamar por qualquer um dos canais abaixo.",
+    "onGithub": "no GitHub",
+    "onLinkedin": "no LinkedIn",
+    "formSection": "Ou mande uma mensagem",
+    "name": "Nome",
+    "message": "Mensagem",
+    "send": "Enviar"
+  },
+  "resume": {
+    "heading": "Currículo",
+    "intro": "Versão atualizada para download.",
+    "download": "Baixar currículo (PDF)",
+    "file": "/assets/curriculo.pdf"
+  }
+}

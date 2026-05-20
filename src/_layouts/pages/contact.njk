@@ -1,0 +1,52 @@
+---
+layout: base.njk
+---
+
+<h1 class="text-3xl font-bold mb-4">{{ "contact.heading" | t(lang) }}</h1>
+<p class="text-zinc-400 mb-10">{{ "contact.intro" | t(lang) }}</p>
+
+<ul class="flex flex-col gap-3 mb-16">
+  <li>
+    <a href="mailto:{{ site.email }}" class="inline-flex items-center gap-3 text-zinc-300 hover:text-white transition-colors">
+      <i data-lucide="mail" class="size-4 text-zinc-500"></i>
+      {{ site.email }}
+    </a>
+  </li>
+  <li>
+    <a href="https://github.com/{{ site.github }}" target="_blank" class="inline-flex items-center gap-3 text-zinc-300 hover:text-white transition-colors">
+      {% simpleIcon "github" %} @{{ site.github }} {{ "contact.onGithub" | t(lang) }}
+    </a>
+  </li>
+  <li>
+    <a href="https://linkedin.com/in/{{ site.linkedin }}" target="_blank" class="inline-flex items-center gap-3 text-zinc-300 hover:text-white transition-colors">
+      {% simpleIcon "linkedin" %} {{ site.linkedin }} {{ "contact.onLinkedin" | t(lang) }}
+    </a>
+  </li>
+</ul>
+
+<h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-6">{{ "contact.formSection" | t(lang) }}</h2>
+
+<form class="flex flex-col gap-4 max-w-md">
+  <div class="flex flex-col gap-1.5">
+    <label for="nome" class="text-sm text-zinc-400">{{ "contact.name" | t(lang) }}</label>
+    <input type="text" id="nome" name="nome" required
+      class="px-4 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-colors" />
+  </div>
+
+  <div class="flex flex-col gap-1.5">
+    <label for="email" class="text-sm text-zinc-400">Email</label>
+    <input type="email" id="email" name="email" required
+      class="px-4 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-colors" />
+  </div>
+
+  <div class="flex flex-col gap-1.5">
+    <label for="mensagem" class="text-sm text-zinc-400">{{ "contact.message" | t(lang) }}</label>
+    <textarea id="mensagem" name="mensagem" rows="5" required
+      class="px-4 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 text-sm focus:outline-none focus:border-zinc-600 transition-colors resize-none"></textarea>
+  </div>
+
+  <button type="submit"
+    class="self-start px-5 py-2.5 rounded-lg bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors">
+    {{ "contact.send" | t(lang) }}
+  </button>
+</form>

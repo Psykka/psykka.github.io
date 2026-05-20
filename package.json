@@ -1,0 +1,21 @@
+{
+  "name": "portifolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css:build": "tailwindcss -i ./src/_css/style.css -o ./_site/assets/style.css",
+    "css:dev": "tailwindcss -i ./src/_css/style.css -o ./_site/assets/style.css --watch",
+    "dev": "concurrently \"eleventy --serve\" \"pnpm run css:dev\"",
+    "clean": "if exist _site rmdir /s /q _site",
+    "build": "pnpm run clean && eleventy && pnpm run css:build"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@tailwindcss/cli": "^4.3.0",
+    "concurrently": "^9.2.1",
+    "lucide": "^1.16.0",
+    "simple-icons": "^16.20.0",
+    "tailwindcss": "^4.3.0"
+  }
+}

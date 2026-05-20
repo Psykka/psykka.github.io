@@ -1,0 +1,77 @@
+---
+layout: base.njk
+---
+
+<section class="mb-16">
+  <p class="text-sm text-zinc-500 mb-2">{{ "home.greeting" | t(lang) }}</p>
+  <h1 class="text-4xl font-bold mb-4">{{ site.name }}</h1>
+  <p class="text-lg text-zinc-400 max-w-xl">{{ site.tagline[lang] or site.tagline["pt-BR"] }}</p>
+</section>
+<section class="mb-16">
+  <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-4">{{ "home.whatIDo" | t(lang) }}</h2>
+  <p class="text-zinc-300">{{ site.description[lang] or site.description["pt-BR"] }}</p>
+</section>
+<section class="mb-16">
+  <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-6">{{ "home.whatIUse" | t(lang) }}</h2>
+  {% for category, skills in site.skills | groupby("category") %}
+    <div class="mb-8">
+      <h3 class="text-xs font-semibold uppercase tracking-widest text-zinc-600 mb-4">{{ ("home.skillCategories." ~ category) | t(lang) }}</h3>
+      <ul class="flex flex-col gap-4">
+        {% for skill in skills %}
+          <li>
+            <div class="flex justify-between items-center text-sm mb-2">
+              <span class="flex items-center gap-2 text-zinc-300">{% simpleIcon skill.icon %}
+                {{ skill.name }}</span>
+              <span class="text-zinc-500 tabular-nums">{{ skill.pct }}%</span>
+            </div>
+            <div class="h-1 bg-zinc-800 rounded-full overflow-hidden">
+              <div class="h-full bg-zinc-300 rounded-full" style="width: {{ skill.pct }}%"></div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+</section>
+<section>
+  <h2 class="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-6">{{ "home.featuredProjects" | t(lang) }}</h2>
+  <div class="grid gap-4">
+    {% for project in site.projects %}
+      <div class="p-5 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 transition-colors">
+        <div class="flex justify-between items-start mb-1">
+          <h3 class="font-semibold">{{ project.name[lang] or project.name["pt-BR"] }}</h3>
+          {% if project.year %}
+            <span class="text-xs text-zinc-600 tabular-nums ml-4 shrink-0">{{ project.year }}</span>
+          {% endif %}
+        </div>
+        <p class="text-sm text-zinc-400 mb-4">{{ project.desc[lang] or project.desc["pt-BR"] }}</p>
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-3 flex-wrap">
+            {% for tech in project.technologies %}
+              <span class="flex items-center gap-1 text-zinc-500" title="{{ tech }}">{% simpleIcon tech %}</span>
+            {% endfor %}
+            {% for tag in project.tags %}
+              <span class="text-xs px-2 py-0.5 rounded-full border border-zinc-800 text-zinc-500">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% if project.link %}
+            <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-500 hover:text-zinc-200 transition-colors shrink-0">{{ "home.viewCode" | t(lang) }} →</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+    <div class="p-5 rounded-lg border border-zinc-800 bg-zinc-900 hover:border-zinc-700 transition-colors flex flex-col">
+      <div class="flex justify-between items-start mb-1">
+        <h3 class="font-semibold">{{ "home.moreProjectsTitle" | t(lang) }}</h3>
+      </div>
+      <p class="text-sm text-zinc-400 mb-4">{{ "home.moreProjectsDesc" | t(lang) }}</p>
+      <a
+        href="https://github.com/{{ site.github }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs text-zinc-500 hover:text-zinc-200 transition-colors shrink-0 flex items-end gap-1 mt-auto self-end">
+        {{ "home.viewGithub" | t(lang) }} →
+      </a>
+    </div>
+  </div>
+</section>

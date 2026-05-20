@@ -1,0 +1,15 @@
+---
+layout: base.njk
+---
+
+<h1 class="text-3xl font-bold mb-4">{{ "resume.heading" | t(lang) }}</h1>
+<p class="text-zinc-400 mb-10">{{ "resume.intro" | t(lang) }}</p>
+
+<a
+  href="{{ 'resume.file' | t(lang) }}"
+  download
+  class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors"
+>
+  <i data-lucide="download" class="size-4"></i>
+  {{ "resume.download" | t(lang) }}
+</a>

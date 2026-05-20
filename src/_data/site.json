@@ -1,0 +1,170 @@
+{
+  "name": "Vinicius A. Alves",
+  "email": "viniciusfabrisilk@gmail.com",
+  "github": "Psykka",
+  "linkedin": "vinicius-augusto-alves",
+  "tagline": {
+    "pt-BR": "Engenheiro de software especializado em backend, APIs e infraestrutura — com experiência em sistemas de telefonia, automação e plataformas multi-tenant.",
+    "en": "Software engineer specializing in backend, APIs, and infrastructure — with experience in telephony systems, automation, and multi-tenant platforms."
+  },
+  "description": {
+    "pt-BR": "Sou um engenheiro de software com experiência em diversas tecnologias, focado em backend e desenvolvimento de APIs. Tenho paixão por resolver problemas complexos e criar soluções eficientes que atendam às necessidades dos usuários. Estou sempre buscando aprender novas tecnologias e aprimorar minhas habilidades para entregar o melhor resultado possível.",
+    "en": "I am a Software Engineer with experience in various technologies, focused on backend and API development. I have a passion for solving complex problems and creating efficient solutions that meet user needs. I am always looking to learn new technologies and improve my skills to deliver the best possible results."
+  },
+  "skills": [
+    {
+      "name": "TypeScript",
+      "icon": "typescript",
+      "pct": 100,
+      "category": "language"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript",
+      "pct": 100,
+      "category": "language"
+    },
+    {
+      "name": "Go",
+      "icon": "go",
+      "pct": 75,
+      "category": "language"
+    },
+    {
+      "name": "Rust",
+      "icon": "rust",
+      "pct": 40,
+      "category": "language"
+    },
+    {
+      "name": "Linux",
+      "icon": "linux",
+      "pct": 95,
+      "category": "tool"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs",
+      "pct": 80,
+      "category": "tool"
+    },
+    {
+      "name": "Docker",
+      "icon": "docker",
+      "pct": 80,
+      "category": "tool"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb",
+      "pct": 80,
+      "category": "database"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql",
+      "pct": 70,
+      "category": "database"
+    },
+    {
+      "name": "MySQL",
+      "icon": "mysql",
+      "pct": 60,
+      "category": "database"
+    },
+    {
+      "name": "RabbitMQ",
+      "icon": "rabbitmq",
+      "pct": 75,
+      "category": "tool"
+    },
+    {
+      "name": "React",
+      "icon": "react",
+      "pct": 50,
+      "category": "tool"
+    }
+  ],
+  "projects": [
+    {
+      "name": {
+        "pt-BR": "Skytable",
+        "en": "Skytable"
+      },
+      "desc": {
+        "pt-BR": "Plataforma Backend-as-a-Service multi-tenant que expõe MongoDB via REST API com validação de schema definida pelo usuário, combinando a flexibilidade de documentos com governança de dados. Organizações e workspaces são isolados no PostgreSQL, o acesso é controlado por API keys com hash argon2 e papéis (OWNER, ADMIN), e collections dinâmicas são acessíveis via endpoints genéricos /data/:collection.",
+        "en": "Multi-tenant Backend-as-a-Service platform that exposes MongoDB via REST API with user-defined schema validation, combining document flexibility with data governance. Organizations and workspaces are isolated in PostgreSQL, access is controlled by argon2 hashed API keys and roles (OWNER, ADMIN), and dynamic collections are accessible via generic endpoints /data/:collection."
+      },
+      "link": "https://github.com/Psykka/Skytable",
+      "year": 2025,
+      "technologies": [
+        "go",
+        "mongodb",
+        "postgresql",
+        "docker"
+      ],
+      "tags": [
+        "backend"
+      ]
+    },
+    {
+      "name": {
+        "pt-BR": "Atlas",
+        "en": "Atlas"
+      },
+      "desc": {
+        "pt-BR": "Bot de música para Discord com foco em qualidade de áudio, desenvolvido com biblioteca própria de processamento de som. Suporta controle completo de fila e reprodução via slash commands nativos do Discord (/play, /skip, /loop, /pause), com pipeline de áudio customizado para garantir fidelidade na transmissão para canais de voz.",
+        "en": "Music bot for Discord with a focus on audio quality, developed with a custom sound processing library. It supports full queue control and playback via native Discord slash commands (/play, /skip, /loop, /pause), with a custom audio pipeline to ensure fidelity in voice channel transmission."
+      },
+      "link": "https://github.com/Gorillas-Team/Atlas",
+      "year": 2025,
+      "technologies": [
+        "typescript",
+        "docker",
+        "nodejs"
+      ],
+      "tags": [
+        "backend",
+        "in-production"
+      ]
+    },
+    {
+      "name": {
+        "pt-BR": "Migrash",
+        "en": "Migrash"
+      },
+      "desc": {
+        "pt-BR": "Migrash é uma ferramenta de migração SQL simples e agnóstica à linguagem. Projetada para ser simples e fácil de usar, desenvolvida em Go, integra-se perfeitamente em pipelines de CI/CD para implantação sem esforço.",
+        "en": "Migrash is a language-agnostic simple SQL migration tool. It is designed to be simple and easy to use. Developed in Go, it seamlessly integrates into CI/CD pipelines for effortless deployment."
+      },
+      "link": "https://github.com/Psykka/migrash",
+      "year": 2024,
+      "technologies": [
+        "go"
+      ],
+      "tags": [
+        "devops"
+      ]
+    },
+    {
+      "name": {
+        "pt-BR": "SFA (Sistema de Faltas e Atrasos)",
+        "en": "SFA (Student Attendance and Lateness System)"
+      },
+      "desc": {
+        "pt-BR": "Sistema web desenvolvido como Trabalho de Conclusão de Curso no ensino médio (2019) para gestão de faltas e atrasos de professores. Primeiro projeto fullstack com autenticação de usuários, persistência em banco relacional e interface administrativa — marco inicial da trajetória em desenvolvimento de software.",
+        "en": "Web system developed as a final course project in high school (2019) for managing teacher absences and lateness. First fullstack project with user authentication, relational database persistence, and administrative interface — a milestone in the software development journey."
+      },
+      "link": "https://github.com/Psykka/SFA",
+      "year": 2019,
+      "technologies": [
+        "php",
+        "mysql"
+      ],
+      "tags": [
+        "fullstack",
+        "academic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "nav": {
+    "blog": "Blog",
+    "resume": "Resume",
+    "contact": "Contact"
+  },
+  "home": {
+    "greeting": "Hi, I'm",
+    "whatIDo": "What I do",
+    "whatIUse": "What I use",
+    "skillCategories": {
+      "language": "Languages",
+      "tool": "Tools",
+      "database": "Databases"
+    },
+    "featuredProjects": "Featured projects",
+    "viewCode": "View code",
+    "moreProjectsTitle": "Curious to see more?",
+    "moreProjectsDesc": "Check out more projects on my GitHub profile.",
+    "viewGithub": "View on GitHub"
+  },
+  "blog": {
+    "heading": "Blog",
+    "noPosts": "No posts yet."
+  },
+  "contact": {
+    "heading": "Contact",
+    "intro": "Reach me through any of the channels below.",
+    "onGithub": "on GitHub",
+    "onLinkedin": "on LinkedIn",
+    "formSection": "Or send a message",
+    "name": "Name",
+    "message": "Message",
+    "send": "Send"
+  },
+  "resume": {
+    "heading": "Resume",
+    "intro": "Up-to-date version available for download.",
+    "download": "Download resume (PDF)",
+    "file": "/assets/resume.pdf"
+  }
+}

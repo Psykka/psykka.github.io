@@ -1,0 +1,22 @@
+---
+layout: base.njk
+---
+
+<h1 class="text-3xl font-bold mb-10">{{ "blog.heading" | t(lang) }}</h1>
+{% set posts = collections.post | postsByLang(lang) %}
+{% if posts.length %}
+  <ul class="flex flex-col gap-px border border-zinc-800 rounded-lg overflow-hidden">
+    {% for post in posts | reverse %}
+      <li class="bg-zinc-900">
+        <a href="{{ post.url }}" class="flex items-center justify-between px-5 py-4 hover:bg-zinc-800 transition-colors">
+          <span class="font-medium">{{ post.data.title }}</span>
+          <time class="text-sm text-zinc-500" datetime="{{ post.date | htmlDateString }}">
+            {{ post.date | readableDate(lang) }}
+          </time>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-zinc-500">{{ "blog.noPosts" | t(lang) }}</p>
+{% endif %}
