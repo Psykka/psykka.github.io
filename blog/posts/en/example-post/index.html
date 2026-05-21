@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Example post | Vinicius A. Alves</title>
+    <link rel="author" href="/humans.txt"/>
+    <link rel="stylesheet" href="/assets/style.css"/>
+    <link rel="stylesheet" href="/assets/prism-tomorrow.css"/>
+    <link rel="icon" href="/favicon.ico" sizes="any"/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <meta name="theme-color" content="#000000"/>
+    
+      
+        <link rel="alternate" hreflang="pt-BR" href="/blog/posts/pt-BR/exemplo-post/"/>
+        <link rel="alternate" hreflang="en" href="/blog/posts/en/example-post/"/>
+      
+    
+  </head>
+  <body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 font-sans antialiased">
+    <header class="border-b border-zinc-800">
+      <nav class="max-w-3xl mx-auto px-6 py-4 flex gap-6 text-sm">
+        <a href="/en/" class="font-semibold text-white hover:text-zinc-300 transition-colors">Vinicius A. Alves</a>
+        <div class="flex gap-4 ml-auto items-center">
+          <a href="/en/" class="text-zinc-400 hover:text-white transition-colors">Home</a>
+          <a href="/en/blog/" class="text-zinc-400 hover:text-white transition-colors">Blog</a>
+          <a href="/en/resume/" class="text-zinc-400 hover:text-white transition-colors">Resume</a>
+          <a href="/en/contact/" class="text-zinc-400 hover:text-white transition-colors">Contact</a>
+          
+            <a href="/blog/posts/pt-BR/exemplo-post/" data-lang-switch="pt-BR" class="ml-2 px-2.5 py-1 rounded-md border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500 text-xs font-mono transition-colors">PT</a>
+          
+        </div>
+      </nav>
+    </header>
+    <main class="flex-1 max-w-3xl mx-auto w-full px-6 py-16">
+      
+<article class="prose prose-invert max-w-none">
+  <header class="not-prose mb-10 pb-8 border-b border-zinc-800">
+    <h1 class="text-3xl font-bold text-white mb-4 leading-tight tracking-tight">Example post</h1>
+    <div class="flex items-center gap-2 text-sm text-zinc-500">
+      <time datetime="2026-01-01">January 01, 2026</time>
+      <span class="text-zinc-700" aria-hidden="true">·</span>
+      <span class="text-zinc-400">Vinicius A. Alves</span>
+    </div>
+  </header>
+  <p>Post content here.</p>
+
+</article>
+
+    </main>
+    <footer class="border-t border-zinc-800">
+      <div class="max-w-3xl mx-auto px-6 py-6 text-sm text-zinc-500 flex items-center gap-2">
+        <span class="font-semibold text-zinc-300 tracking-wide">V. A. A.</span>
+        <span class="font-mono text-zinc-600 select-none cursor-pointer" id="footer-divider">//</span>
+        <span>&copy; 2026</span>
+        <span id="footer-egg" class="opacity-0 pointer-events-none transition-opacity duration-500">
+          <i data-lucide="heart" class="inline w-3.5 h-3.5 text-rose-400 fill-rose-400 align-middle relative -top-px"></i> made with love by Psykka
+        </span>
+      </div>
+    </footer>
+    <script src="/assets/lucide.min.js"></script>
+    <script>
+      lucide.createIcons();
+      (function () {
+        document.querySelectorAll(".header-anchor").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var url = location.origin + location.pathname + a.getAttribute("href");
+            navigator.clipboard.writeText(url).catch(function () {});
+            a.setAttribute("data-copied", "");
+            setTimeout(function () { a.removeAttribute("data-copied"); }, 2000);
+          });
+        });
+      })();
+      (function () {
+        const divider = document.getElementById("footer-divider");
+        const egg = document.getElementById("footer-egg");
+        let timer;
+        divider.addEventListener("click", function () {
+          clearTimeout(timer);
+          egg.style.opacity = "1";
+          timer = setTimeout(function () { egg.style.opacity = "0"; }, 2500);
+        });
+      })();
+      (function () {
+        const saved = localStorage.getItem("preferred-lang");
+        const currentLang = document.documentElement.lang;
+        if (! saved) {
+          const browser = navigator.language || "";
+          const preferred = browser.startsWith("pt")
+            ? "pt-BR"
+            : "en";
+          localStorage.setItem("preferred-lang", preferred);
+          if (preferred !== currentLang) {
+            const alt = document.querySelector("link[hreflang='" + preferred + "']");
+            if (alt) {
+              window.location.replace(alt.href);
+              return;
+            }
+          }
+        }
+        document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            localStorage.setItem("preferred-lang", el.dataset.langSwitch);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
