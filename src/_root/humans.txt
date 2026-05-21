@@ -1,0 +1,11 @@
+/* ME */
+Developer: Vinícius Augusto Alves
+GitHub: github.com/Psykka
+
+/* THANKS */
+11ty: www.11ty.dev
+Nunjucks: mozilla.github.io/nunjucks
+
+/* SITE */
+Last update: 2026-05
+Language: English / Portuguese

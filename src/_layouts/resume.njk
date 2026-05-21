@@ -6,7 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ cv.personal.name }} — {{ cv.personal.title }}</title>
     <meta name="description" content="{{ cv.summary }}">
-    <link rel="icon" href="/assets/favicon.ico">
+    <link rel="icon" href="/favicon.ico" sizes="any"/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     {% if alternateUrl %}
       {% if lang == "en" %}
         <link rel="alternate" hreflang="pt-BR" href="{{ alternateUrl }}">
