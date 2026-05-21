@@ -6,6 +6,7 @@
     <title>{{ title }} | {{ site.name }}</title>
     <link rel="author" href="/humans.txt"/>
     <link rel="stylesheet" href="/assets/style.css"/>
+    <link rel="stylesheet" href="/assets/prism-tomorrow.css"/>
     <link rel="icon" href="/favicon.ico" sizes="any"/>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
@@ -51,6 +52,17 @@
     <script src="/assets/lucide.min.js"></script>
     <script>
       lucide.createIcons();
+      (function () {
+        document.querySelectorAll(".header-anchor").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var url = location.origin + location.pathname + a.getAttribute("href");
+            navigator.clipboard.writeText(url).catch(function () {});
+            a.setAttribute("data-copied", "");
+            setTimeout(function () { a.removeAttribute("data-copied"); }, 2000);
+          });
+        });
+      })();
       (function () {
         const divider = document.getElementById("footer-divider");
         const egg = document.getElementById("footer-egg");

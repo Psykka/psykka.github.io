@@ -3,7 +3,13 @@ layout: base.njk
 ---
 
 <article class="prose prose-invert max-w-none">
-  <p class="text-sm text-zinc-500 mb-8">{{ page.date | readableDate(lang) }}</p>
-  <h1>{{ title }}</h1>
+  <header class="not-prose mb-10 pb-8 border-b border-zinc-800">
+    <h1 class="text-3xl font-bold text-white mb-4 leading-tight tracking-tight">{{ title }}</h1>
+    <div class="flex items-center gap-2 text-sm text-zinc-500">
+      <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate(lang) }}</time>
+      <span class="text-zinc-700" aria-hidden="true">·</span>
+      <span class="text-zinc-400">{{ site.name }}</span>
+    </div>
+  </header>
   {{ content | safe }}
 </article>

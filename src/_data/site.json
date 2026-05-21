@@ -67,6 +67,12 @@
       "category": "database"
     },
     {
+      "name": "SQLite",
+      "icon": "sqlite",
+      "pct": 70,
+      "category": "database"
+    },
+    {
       "name": "MySQL",
       "icon": "mysql",
       "pct": 60,
