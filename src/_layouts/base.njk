@@ -39,13 +39,28 @@
       {{ content | safe }}
     </main>
     <footer class="border-t border-zinc-800">
-      <div class="max-w-3xl mx-auto px-6 py-6 text-sm text-zinc-500">
-        &copy; {{ "" | year }}
+      <div class="max-w-3xl mx-auto px-6 py-6 text-sm text-zinc-500 flex items-center gap-2">
+        <span class="font-semibold text-zinc-300 tracking-wide">V. A. A.</span>
+        <span class="font-mono text-zinc-600 select-none cursor-pointer" id="footer-divider">//</span>
+        <span>&copy; {{ "" | year }}</span>
+        <span id="footer-egg" class="opacity-0 pointer-events-none transition-opacity duration-500">
+          <i data-lucide="heart" class="inline w-3.5 h-3.5 text-rose-400 fill-rose-400 align-middle relative -top-px"></i> made with love by Psykka
+        </span>
       </div>
     </footer>
     <script src="/assets/lucide.min.js"></script>
     <script>
       lucide.createIcons();
+      (function () {
+        const divider = document.getElementById("footer-divider");
+        const egg = document.getElementById("footer-egg");
+        let timer;
+        divider.addEventListener("click", function () {
+          clearTimeout(timer);
+          egg.style.opacity = "1";
+          timer = setTimeout(function () { egg.style.opacity = "0"; }, 2500);
+        });
+      })();
       (function () {
         const saved = localStorage.getItem("preferred-lang");
         const currentLang = document.documentElement.lang;
