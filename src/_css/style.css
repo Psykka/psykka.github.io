@@ -1,1 +1,72 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6)>a.header-anchor {
+  position: absolute;
+  left: -1.70rem;
+  top: 55%;
+  transform: translateY(-50%);
+  text-decoration: none;
+  color: inherit;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+}
+
+.anchor-icon {
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6):hover>a.header-anchor,
+.prose :is(h1, h2, h3, h4, h5, h6)>a.header-anchor:focus-visible {
+  opacity: 0.5;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6)>a.header-anchor:hover {
+  opacity: 0.9;
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6)>a.header-anchor[data-copied] {
+  opacity: 1;
+}
+
+.prose ul.contains-task-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose ul.contains-task-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.prose ul.contains-task-list input[type="checkbox"] {
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #a1a1aa;
+}
+
+.prose code::before,
+.prose code::after {
+  content: '' !important;
+}
+
+.prose :not(pre) > code {
+  display: inline-block;
+  vertical-align: baseline;
+  background: #27272a;
+  padding: 0.1em 0.4em;
+  border-radius: 0.3rem;
+  font-size: 0.875em;
+  color: #e4e4e7;
+  line-height: 1.4;
+}

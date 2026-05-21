@@ -1,0 +1,126 @@
+/* Custom syntax theme — Tokyo Night inspired, tuned for zinc dark site */
+
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #d4d4d8;
+  background: none;
+  font-family: 'Geist Mono', 'Cascadia Code', Consolas, 'Ubuntu Mono', monospace;
+  font-size: 0.9em;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.6;
+  -moz-tab-size: 2;
+  -o-tab-size: 2;
+  tab-size: 2;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1.25em 1.5em;
+  margin: 0.5em 0;
+  overflow: auto;
+  border-radius: 0.5rem;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+  background: #111113;
+}
+
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em 0.3em;
+  border-radius: 0.25em;
+  white-space: normal;
+}
+
+.token.comment,
+.token.block-comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #52525b;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #71717a;
+}
+
+.token.namespace {
+  opacity: 0.7;
+}
+
+.token.tag,
+.token.deleted {
+  color: #f87171;
+}
+
+.token.attr-name {
+  color: #fb923c;
+}
+
+.token.boolean,
+.token.number {
+  color: #fb923c;
+}
+
+.token.function,
+.token.function-name {
+  color: #60a5fa;
+}
+
+.token.property,
+.token.constant,
+.token.symbol {
+  color: #34d399;
+}
+
+.token.class-name,
+.token.maybe-class-name {
+  color: #34d399;
+}
+
+.token.selector,
+.token.atrule,
+.token.keyword,
+.token.builtin {
+  color: #a78bfa;
+}
+
+.token.string,
+.token.char,
+.token.attr-value,
+.token.regex,
+.token.variable,
+.token.template-string {
+  color: #86efac;
+}
+
+.token.operator,
+.token.entity,
+.token.url {
+  color: #67e8f9;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+.token.inserted {
+  color: #86efac;
+}

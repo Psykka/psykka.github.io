@@ -1,12 +1,46 @@
 import * as simpleIcons from "simple-icons";
 import { createRequire } from "module";
+import { spawn } from "child_process";
+import markdownItAnchor from "markdown-it-anchor";
+import markdownItTaskLists from "markdown-it-task-lists";
+import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 
 const require = createRequire(import.meta.url);
 const ptStrings = require("./src/_data/i18n/pt.json");
 const enStrings = require("./src/_data/i18n/en.json");
 const translations = { "pt-BR": ptStrings, en: enStrings };
 
+function runTailwind() {
+  return new Promise((resolve) => {
+    const proc = spawn(
+      "tailwindcss -i ./src/_css/style.css -o ./_site/assets/style.css",
+      { stdio: "inherit", shell: true }
+    );
+    proc.on("close", resolve);
+  });
+}
+
 export default function (eleventyConfig) {
+  eleventyConfig.addWatchTarget("./src/_css/style.css");
+  eleventyConfig.on("eleventy.after", runTailwind);
+
+  eleventyConfig.addPlugin(syntaxHighlight);
+
+  const linkIcon = `<i data-lucide="link-2" class="anchor-icon" aria-hidden="true"></i>`;
+
+  eleventyConfig.amendLibrary("md", (mdLib) =>
+    mdLib
+      .use(markdownItAnchor, {
+        permalink: markdownItAnchor.permalink.linkInsideHeader({
+          symbol: linkIcon,
+          placement: "before",
+        }),
+        slugify: (s) =>
+          s.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]/g, ""),
+      })
+      .use(markdownItTaskLists, { enabled: false, label: true })
+  );
+
   eleventyConfig.addShortcode("simpleIcon", (slug) => {
     const key = `si${slug.charAt(0).toUpperCase()}${slug.slice(1)}`;
     const icon = simpleIcons[key];
