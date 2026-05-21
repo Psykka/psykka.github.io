@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Source+Code+Pro:wght@400;600&display=swap');
+
+:root {
+  --ink: #1a1a1a;
+  --ink-soft: #3a3a3a;
+  --ink-muted: #666;
+  --rule: #ccc;
+  --paper: #fff;
+  --font-body: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'Source Code Pro', 'Courier New', monospace;
+  --page-width: 820px;
+  --text-base: 10.5pt;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--ink);
+  background: #f0ede8;
+  line-height: 1.5;
+}
+
+/* ── Toolbar ─────────────────────────────────────── */
+.cv-toolbar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 100;
+}
+
+.cv-toolbar__btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  cursor: pointer;
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.15s;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.cv-toolbar__btn:hover {
+  opacity: 0.7;
+}
+
+.cv-toolbar__btn--ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+}
+
+.cv-toolbar__btn--ghost:hover {
+  opacity: 1;
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.cv-toolbar__btn--icon {
+  padding: 0.5rem 0.65rem;
+  font-size: 8.5pt;
+}
+
+.cv-toolbar__group {
+  display: flex;
+  gap: 2px;
+}
+
+/* ── Page ────────────────────────────────────────── */
+.cv-page {
+  max-width: var(--page-width);
+  margin: 2rem auto;
+  background: var(--paper);
+  padding: 2cm;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Header ──────────────────────────────────────── */
+.cv-header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.cv-header__name {
+  font-size: 26pt;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.cv-header__title {
+  font-size: 11pt;
+  color: var(--ink-soft);
+  margin-top: 0.25rem;
+}
+
+.cv-header__contact,
+.cv-header__links {
+  font-size: 9pt;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cv-header__sep {
+  color: var(--rule);
+}
+
+.cv-header a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+.cv-header a:hover {
+  text-decoration: underline;
+}
+
+/* ── Sections ────────────────────────────────────── */
+.cv-section {
+  margin-bottom: 1.25rem;
+}
+
+.cv-section__title {
+  font-size: 9pt;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.cv-section__rule {
+  border: none;
+  border-top: 1px solid var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+/* ── Entries (experience, education, projects) ────── */
+.cv-entry {
+  margin-bottom: 0.85rem;
+}
+
+.cv-entry__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.cv-entry__title {
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.cv-entry__meta {
+  font-size: 9pt;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cv-entry__meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv-entry__meta a:hover {
+  text-decoration: underline;
+}
+
+.cv-entry__subtitle {
+  font-size: 9.5pt;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin: 0.1rem 0 0.3rem;
+}
+
+.cv-highlights {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.cv-highlights li {
+  font-size: 9.5pt;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  margin-bottom: 0.15rem;
+}
+
+/* ── Skills ──────────────────────────────────────── */
+.cv-skills__row {
+  font-size: 9.5pt;
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+  line-height: 1.45;
+}
+
+/* ── Languages ───────────────────────────────────── */
+.cv-languages__row {
+  font-size: 9.5pt;
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+}
+
+/* ── Semibold helper ─────────────────────────────── */
+.fw-semibold {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── Footer ──────────────────────────────────────── */
+.cv-footer {
+  max-width: var(--page-width);
+  margin: 0.5rem auto 2rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  color: var(--ink-muted);
+}
+
+/* ── Print ───────────────────────────────────────── */
+@media print {
+  @page {
+    size: letter;
+    margin: 1.5cm 1.5cm;
+  }
+
+  body {
+    background: white;
+  }
+
+  .cv-toolbar {
+    display: none !important;
+  }
+
+  .cv-footer {
+    display: none !important;
+  }
+
+  .cv-page {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .cv-entry {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .cv-section__title,
+  .cv-section__rule {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

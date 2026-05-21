@@ -1,0 +1,270 @@
+{
+    "meta": {
+        "last_updated": "May 2026",
+        "lang": "en"
+    },
+    "labels": {
+        "print": "Print / Save PDF",
+        "lang_switch": "PT",
+        "last_updated": "Last updated in",
+        "section_summary": "Professional Summary",
+        "section_experience": "Professional Experience",
+        "section_education": "Education",
+        "section_projects": "Projects",
+        "section_skills": "Technical Skills",
+        "section_languages": "Languages",
+        "stack": "Stack",
+        "skills_languages": "Languages",
+        "skills_frontend": "Frontend",
+        "skills_backend": "Backend",
+        "skills_databases": "Databases",
+        "skills_cloud_devops": "Cloud & DevOps",
+        "skills_ai_automation": "AI & Automation",
+        "skills_methodologies": "Methodologies"
+    },
+    "personal": {
+        "name": "Vinícius Augusto Alves",
+        "title": "Software Engineer",
+        "location": "Matão, São Paulo, Brazil",
+        "email": "viniciusfabrisilk@gmail.com",
+        "phone": "+55 (16) 98821-0107",
+        "github": "Psykka",
+        "github_url": "https://github.com/Psykka",
+        "linkedin": "vinicius-augusto-alves-80b1881b1",
+        "linkedin_url": "https://www.linkedin.com/in/vinicius-augusto-alves-80b1881b1/"
+    },
+    "summary": "Software developer with experience in backend and frontend applications, as well as solutions involving automation and artificial intelligence. Combining technology and platform integration to create scalable and efficient solutions.",
+    "experience": [
+        {
+            "title": "Software Engineer",
+            "company": "PxTalk",
+            "location": "Matão, SP",
+            "type": "full-time",
+            "start": "2025-10",
+            "end": null,
+            "subtitle": "Security & Condominium Management Platform",
+            "highlights": [
+                "Building a platform focused on security companies, condominiums, and call centers, delivering solutions that integrate telephony, access control, and automation, including digital concierge systems and QR Code-based authentication",
+                "Ensuring reliable, scalable, and stable communication between systems and platform event flows, even under high usage volume and external instabilities",
+                "Development of standardized internal libraries, making it easier to create new services and ensuring safer and more consistent integrations",
+                "Creation of services responsible for receiving, processing, and handling real-time events, with special attention to resilience and automatic recovery in case of failures",
+                "Implementation of data capture, transformation, and storage flows, ensuring organization, consistency, and traceability of information",
+                "Active participation in the development of backend features focused on real-time operations, directly supporting the platform's operational routines",
+                "Maintenance and evolution of existing systems: fixes, continuous improvements, performance tuning, and operational support"
+            ],
+            "stack": [
+                "TypeScript",
+                "Asterisk AMI",
+                "MongoDB",
+                "SQLite"
+            ]
+        },
+        {
+            "title": "Fullstack Developer",
+            "company": "ZEETECH",
+            "location": "Remote",
+            "type": "full-time",
+            "start": "2024-05",
+            "end": "2025-05",
+            "subtitle": "AI-Powered Automated Customer Service Platform",
+            "highlights": [
+                "Development and evolution of intelligent features for an AI-powered customer service platform, with WhatsApp integration and OpenAI technologies",
+                "Created generative AI solutions: automatic user classification (auto-tagging), intelligent lead qualification, dynamic report generation with strategic insights",
+                "Developed conversation key point identification (mark points) and automatic webhook triggering for external integrations",
+                "Maintained frontend and backend, ensuring application stability and performance",
+                "Implemented agile integrations with external platforms using low-code tools",
+                "Worked with agile methodologies (SCRUM) in a scalable Azure environment, using message queues, logs, and API Management"
+            ],
+            "stack": [
+                "Node.js",
+                "TypeScript",
+                "React",
+                "MongoDB",
+                "Azure"
+            ]
+        },
+        {
+            "title": "Fullstack Developer",
+            "company": "Freelance",
+            "location": "Ribeirão Preto, SP",
+            "type": "freelance",
+            "start": "2023-07",
+            "end": "2023-12",
+            "subtitle": "Budget Management System",
+            "highlights": [
+                "Developed a program with interface to register clients, manage budgets, and organize invoices",
+                "Created an intuitive and simple interface to facilitate user experience"
+            ],
+            "stack": [
+                "Svelte",
+                "Tauri",
+                "Figma",
+                "JavaScript",
+                "Rust",
+                "SQLite"
+            ]
+        }
+    ],
+    "education": [
+        {
+            "institution": "Fatec Taquaritinga",
+            "degree": "Associate Degree in Systems Analysis and Development",
+            "start": "2021-01",
+            "end": null,
+            "highlights": [
+                "Higher education program focused on analysis, development, maintenance, and implementation of software systems",
+                "Covers programming, databases, software engineering, networks, and agile development practices"
+            ]
+        },
+        {
+            "institution": "Etec Sylvio de Mattos Carvalho",
+            "degree": "Technical Degree in Internet Computing",
+            "start": "2017-01",
+            "end": "2019-12",
+            "highlights": [
+                "Technical program integrated with high school covering web programming, databases, computer maintenance, and networks"
+            ]
+        }
+    ],
+    "projects": [
+        {
+            "name": "Skytable – Backend as a Service (BaaS)",
+            "url": "https://github.com/Psykka/Skytable",
+            "year": 2025,
+            "highlights": [
+                "Development of a BaaS platform in Go focused on providing generic backend for applications",
+                "Product core: relational modeling in PostgreSQL for user management, organizations, workspaces, and API Keys",
+                "User collections: MongoDB integration for dynamic storage, with schema validation and advanced filtering via query string",
+                "REST API: endpoints for registration, authentication via API Key (Argon2 hash), and organization management",
+                "Architecture: Docker Compose with PostgreSQL + MongoDB, documentation in Postman/OpenAPI"
+            ],
+            "stack": [
+                "Go",
+                "PostgreSQL",
+                "MongoDB",
+                "OpenAPI/Swagger",
+                "Docker Compose"
+            ]
+        },
+        {
+            "name": "Migrash – SQL Migration Tool",
+            "url": "https://github.com/Psykka/migrash",
+            "year": 2024,
+            "highlights": [
+                "Database migration tool, simple and language-agnostic, developed in Go",
+                "Supported databases: PostgreSQL, MySQL/MariaDB, and SQLite",
+                "Features: creation and application of migrations (up, down, redo, reset), status control, and rollback",
+                "Flexible configuration via DATABASE_URL or .migrashrc file"
+            ],
+            "stack": [
+                "Go",
+                "PostgreSQL",
+                "MySQL/MariaDB",
+                "SQLite"
+            ]
+        },
+        {
+            "name": "CUF – Unified Supplier Registry",
+            "url": "https://github.com/Psykka/CUF",
+            "year": 2023,
+            "highlights": [
+                "System for supplier registration, products and services with purchase order creation"
+            ],
+            "stack": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "C#",
+                "ASP",
+                "MySQL"
+            ]
+        },
+        {
+            "name": "Atlas – Music Bot",
+            "url": "https://github.com/Gorillas-Team/Atlas",
+            "year": 2025,
+            "highlights": [
+                "Discord bot with real-time music playback functionality in voice channels",
+                "Music search and playback from links or keywords, with simple control commands",
+                "API manipulation, audio streaming, and playback queue management"
+            ],
+            "stack": [
+                "Node.js",
+                "Discord.js",
+                "TypeScript",
+                "Lavalink"
+            ]
+        },
+        {
+            "name": "SFA – Student Attendance and Lateness System",
+            "url": "https://github.com/Psykka/SFA",
+            "year": 2019,
+            "highlights": [
+                "Web system developed as a final course project in high school (2019) for managing teacher absences and lateness",
+                "First fullstack project with user authentication, relational database persistence, and administrative interface"
+            ],
+            "stack": [
+                "PHP",
+                "MySQL",
+                "XAMPP"
+            ]
+        }
+    ],
+    "skills": {
+        "languages": [
+            "JavaScript",
+            "TypeScript",
+            "Go/Golang",
+            "C#",
+            "Rust",
+            "SQL",
+            "HTML/CSS"
+        ],
+        "frontend": [
+            "React",
+            "Svelte",
+            "Figma"
+        ],
+        "backend": [
+            "Node.js",
+            "ASP.NET",
+            "REST API",
+            "WebSockets"
+        ],
+        "databases": [
+            "PostgreSQL",
+            "MongoDB",
+            "MySQL/MariaDB",
+            "SQLite"
+        ],
+        "cloud_devops": [
+            "AWS/GCP/Azure",
+            "Docker",
+            "Docker Compose",
+            "CI/CD",
+            "Message Queues"
+        ],
+        "ai_automation": [
+            "OpenAI API",
+            "Generative AI",
+            "Webhooks",
+            "Low-code Integrations"
+        ],
+        "methodologies": [
+            "SCRUM",
+            "Agile",
+            "Git",
+            "API Management"
+        ]
+    },
+    "languages": [
+        {
+            "language": "Portuguese",
+            "level": "Native"
+        },
+        {
+            "language": "English",
+            "level": "Intermediate"
+        }
+    ]
+}

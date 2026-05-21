@@ -43,6 +43,20 @@ export default function (eleventyConfig) {
     new Date(date).toISOString().split("T")[0]
   );
 
+  eleventyConfig.addFilter("dateRange", function (start, end, lang) {
+    const locale = lang === "en" ? "en-US" : "pt-BR";
+    const present = lang === "en" ? "Present" : "Presente";
+    const fmt = (str) => {
+      if (!str) return present;
+      const [year, month] = str.split("-");
+      return new Date(year, parseInt(month) - 1).toLocaleDateString(locale, {
+        month: "short",
+        year: "numeric",
+      });
+    };
+    return `${fmt(start)} – ${fmt(end)}`;
+  });
+
   return {
     dir: {
       input: "src",
