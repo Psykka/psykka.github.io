@@ -9,6 +9,9 @@
     "clean": "bash scripts/clean.sh",
     "new-post": "node scripts/new-post.js"
   },
+  "pnpm": {
+    "onlyBuiltDependencies": ["@parcel/watcher"]
+  },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
