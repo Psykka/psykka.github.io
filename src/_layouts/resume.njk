@@ -19,23 +19,21 @@
     <link rel="stylesheet" href="/assets/cv.css">
   </head>
   <body>
-
     <div class="cv-toolbar">
       <a class="cv-toolbar__btn cv-toolbar__btn--ghost" href="{{ '/en/' if lang == 'en' else '/' }}">
         &#8592; {{ 'Back' if lang == 'en' else 'Voltar' }}
       </a>
       <div class="cv-toolbar__group">
         <button class="cv-toolbar__btn cv-toolbar__btn--icon" id="zoom-out" title="Zoom out">A&#8722;</button>
-        <button class="cv-toolbar__btn cv-toolbar__btn--icon" id="zoom-in"  title="Zoom in">A+</button>
+        <button class="cv-toolbar__btn cv-toolbar__btn--icon" id="zoom-in" title="Zoom in">A+</button>
       </div>
       <button class="cv-toolbar__btn" onclick="window.print()">{{ cv.labels.print }}</button>
       {% if alternateUrl %}
         <a class="cv-toolbar__btn cv-toolbar__btn--lang" href="{{ alternateUrl }}">{{ cv.labels.lang_switch }}</a>
       {% endif %}
     </div>
-
-    <main class="cv-page" id="cv-page">
-
+    <main
+      class="cv-page" id="cv-page">
       {# ── Header ──────────────────────────────────────── #}
       <header class="cv-header">
         <h1 class="cv-header__name">{{ cv.personal.name }}</h1>
@@ -53,108 +51,130 @@
           <a href="{{ cv.personal.linkedin_url }}">linkedin.com/in/{{ cv.personal.linkedin }}</a>
         </div>
       </header>
-
       {# ── Summary ─────────────────────────────────────── #}
       <section class="cv-section">
         <h2 class="cv-section__title">{{ cv.labels.section_summary }}</h2>
         <hr class="cv-section__rule">
         <p class="cv-summary">{{ cv.summary }}</p>
       </section>
-
       {# ── Experience ──────────────────────────────────── #}
       <section class="cv-section">
         <h2 class="cv-section__title">{{ cv.labels.section_experience }}</h2>
         <hr class="cv-section__rule">
         {% for job in cv.experience %}
-        <div class="cv-entry">
-          <div class="cv-entry__header">
-            <span class="cv-entry__title">{{ job.title }}, {{ job.company }} &mdash; {{ job.location }}</span>
-            <span class="cv-entry__meta">{{ job.start | dateRange(job.end, lang) }}</span>
+          <div class="cv-entry">
+            <div class="cv-entry__header">
+              <span class="cv-entry__title">{{ job.title }}, {{ job.company }} &mdash; {{ job.location }}</span>
+              <span class="cv-entry__meta">{{ job.start | dateRange(job.end, lang) }}</span>
+            </div>
+            {% if job.subtitle %}
+              <p class="cv-entry__subtitle">{{ job.subtitle }}</p>
+            {% endif %}
+            <ul class="cv-highlights">
+              {% for item in job.highlights %}
+                <li>{{ item }}</li>
+              {% endfor %}
+              <li>
+                <span class="fw-semibold">{{ cv.labels.stack }}:</span>
+                {{ job.stack | join(", ") }}</li>
+            </ul>
           </div>
-          {% if job.subtitle %}<p class="cv-entry__subtitle">{{ job.subtitle }}</p>{% endif %}
-          <ul class="cv-highlights">
-            {% for item in job.highlights %}<li>{{ item }}</li>{% endfor %}
-            <li><span class="fw-semibold">{{ cv.labels.stack }}:</span> {{ job.stack | join(", ") }}</li>
-          </ul>
-        </div>
         {% endfor %}
       </section>
-
       {# ── Education ───────────────────────────────────── #}
       <section class="cv-section">
         <h2 class="cv-section__title">{{ cv.labels.section_education }}</h2>
         <hr class="cv-section__rule">
         {% for edu in cv.education %}
-        <div class="cv-entry">
-          <div class="cv-entry__header">
-            <span class="cv-entry__title">{{ edu.institution }}</span>
-            <span class="cv-entry__meta">{{ edu.start | dateRange(edu.end, lang) }}</span>
+          <div class="cv-entry">
+            <div class="cv-entry__header">
+              <span class="cv-entry__title">{{ edu.institution }}</span>
+              <span class="cv-entry__meta">{{ edu.start | dateRange(edu.end, lang) }}</span>
+            </div>
+            <p class="cv-entry__subtitle">{{ edu.degree }}</p>
+            <ul class="cv-highlights">
+              {% for item in edu.highlights %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
           </div>
-          <p class="cv-entry__subtitle">{{ edu.degree }}</p>
-          <ul class="cv-highlights">
-            {% for item in edu.highlights %}<li>{{ item }}</li>{% endfor %}
-          </ul>
-        </div>
         {% endfor %}
       </section>
-
       {# ── Projects ────────────────────────────────────── #}
       <section class="cv-section">
         <h2 class="cv-section__title">{{ cv.labels.section_projects }}</h2>
         <hr class="cv-section__rule">
         {% for project in cv.projects %}
-        <div class="cv-entry">
-          <div class="cv-entry__header">
-            <span class="cv-entry__title">{{ project.name }}</span>
-            <span class="cv-entry__meta">
-              <a href="{{ project.url }}">{{ project.url | replace("https://", "") }}</a>
-            </span>
+          <div class="cv-entry">
+            <div class="cv-entry__header">
+              <span class="cv-entry__title">{{ project.name }}</span>
+              <span class="cv-entry__meta">
+                <a href="{{ project.url }}">{{ project.url | replace("https://", "") }}</a>
+              </span>
+            </div>
+            <ul class="cv-highlights">
+              {% for item in project.highlights %}
+                <li>{{ item }}</li>
+              {% endfor %}
+              <li>
+                <span class="fw-semibold">{{ cv.labels.stack }}:</span>
+                {{ project.stack | join(", ") }}</li>
+            </ul>
           </div>
-          <ul class="cv-highlights">
-            {% for item in project.highlights %}<li>{{ item }}</li>{% endfor %}
-            <li><span class="fw-semibold">{{ cv.labels.stack }}:</span> {{ project.stack | join(", ") }}</li>
-          </ul>
-        </div>
         {% endfor %}
       </section>
-
       {# ── Skills ──────────────────────────────────────── #}
       <section class="cv-section">
         <h2 class="cv-section__title">{{ cv.labels.section_skills }}</h2>
         <hr class="cv-section__rule">
         <div class="cv-skills">
-          <p class="cv-skills__row"><span class="fw-semibold">{{ cv.labels.skills_languages }}:</span> {{ cv.skills.languages | join(", ") }}</p>
-          <p class="cv-skills__row"><span class="fw-semibold">{{ cv.labels.skills_frontend }}:</span> {{ cv.skills.frontend | join(", ") }}</p>
-          <p class="cv-skills__row"><span class="fw-semibold">{{ cv.labels.skills_backend }}:</span> {{ cv.skills.backend | join(", ") }}</p>
-          <p class="cv-skills__row"><span class="fw-semibold">{{ cv.labels.skills_databases }}:</span> {{ cv.skills.databases | join(", ") }}</p>
-          <p class="cv-skills__row"><span class="fw-semibold">{{ cv.labels.skills_cloud_devops }}:</span> {{ cv.skills.cloud_devops | join(", ") }}</p>
-          <p class="cv-skills__row"><span class="fw-semibold">{{ cv.labels.skills_ai_automation }}:</span> {{ cv.skills.ai_automation | join(", ") }}</p>
-          <p class="cv-skills__row"><span class="fw-semibold">{{ cv.labels.skills_methodologies }}:</span> {{ cv.skills.methodologies | join(", ") }}</p>
+          <p class="cv-skills__row">
+            <span class="fw-semibold">{{ cv.labels.skills_languages }}:</span>
+            {{ cv.skills.languages | join(", ") }}</p>
+          <p class="cv-skills__row">
+            <span class="fw-semibold">{{ cv.labels.skills_frontend }}:</span>
+            {{ cv.skills.frontend | join(", ") }}</p>
+          <p class="cv-skills__row">
+            <span class="fw-semibold">{{ cv.labels.skills_backend }}:</span>
+            {{ cv.skills.backend | join(", ") }}</p>
+          <p class="cv-skills__row">
+            <span class="fw-semibold">{{ cv.labels.skills_databases }}:</span>
+            {{ cv.skills.databases | join(", ") }}</p>
+          <p class="cv-skills__row">
+            <span class="fw-semibold">{{ cv.labels.skills_cloud_devops }}:</span>
+            {{ cv.skills.cloud_devops | join(", ") }}</p>
+          <p class="cv-skills__row">
+            <span class="fw-semibold">{{ cv.labels.skills_ai_automation }}:</span>
+            {{ cv.skills.ai_automation | join(", ") }}</p>
+          <p class="cv-skills__row">
+            <span class="fw-semibold">{{ cv.labels.skills_methodologies }}:</span>
+            {{ cv.skills.methodologies | join(", ") }}</p>
         </div>
       </section>
-
       {# ── Languages ───────────────────────────────────── #}
       <section class="cv-section">
         <h2 class="cv-section__title">{{ cv.labels.section_languages }}</h2>
         <hr class="cv-section__rule">
         <div class="cv-languages">
           {% for lang_item in cv.languages %}
-          <p class="cv-languages__row"><span class="fw-semibold">{{ lang_item.language }}:</span> {{ lang_item.level }}</p>
+            <p class="cv-languages__row">
+              <span class="fw-semibold">{{ lang_item.language }}:</span>
+              {{ lang_item.level }}</p>
           {% endfor %}
         </div>
       </section>
-
     </main>
-
     <footer class="cv-footer">
-      {{ cv.labels.last_updated }} {{ cv.meta.last_updated }}
+      {{ cv.labels.last_updated }}
+      {{ cv.meta.last_updated }}
     </footer>
-
     <script>
       (function () {
-        var page = document.getElementById('cv-page');
-        var zoom = 1.0;
-        function applyZoom() { page.style.zoom = zoom; }
+        const page = document.getElementById('cv-page');
+        let zoom = 1.0;
+        function applyZoom() {
+          page.style.zoom = zoom;
+        }
         document.getElementById('zoom-in').addEventListener('click', function () {
           zoom = Math.min(1.5, parseFloat((zoom + 0.1).toFixed(2)));
           applyZoom();
@@ -165,6 +185,5 @@
         });
       })();
     </script>
-
   </body>
 </html>

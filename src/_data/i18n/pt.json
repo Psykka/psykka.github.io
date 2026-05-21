@@ -31,7 +31,9 @@
     "formSection": "Ou mande uma mensagem",
     "name": "Nome",
     "message": "Mensagem",
-    "send": "Enviar"
+    "send": "Enviar",
+    "successTitle": "Mensagem enviada!",
+    "successMessage": "Obrigado pelo contato. Responderei em breve."
   },
   "resume": {
     "heading": "Currículo",
