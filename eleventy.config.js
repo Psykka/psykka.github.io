@@ -16,6 +16,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({
+    "src/_css/cv.css": "assets/cv.css",
     "node_modules/lucide/dist/umd/lucide.min.js": "assets/lucide.min.js",
   });
 
