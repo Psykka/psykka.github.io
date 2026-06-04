@@ -4,12 +4,12 @@
   "github": "Psykka",
   "linkedin": "vinicius-augusto-alves-80b1881b1",
   "tagline": {
-    "pt-BR": "Engenheiro de software especializado em backend, APIs e infraestrutura — com experiência em sistemas de telefonia, automação e plataformas multi-tenant.",
-    "en": "Software engineer specializing in backend, APIs, and infrastructure — with experience in telephony systems, automation, and multi-tenant platforms."
+    "pt-BR": "Engenheiro de software — backend, infraestrutura e sistemas que escalam.",
+    "en": "Software engineer — backend, infrastructure, and systems that scale."
   },
   "description": {
-    "pt-BR": "Sou um engenheiro de software com experiência em diversas tecnologias, focado em backend e desenvolvimento de APIs. Tenho paixão por resolver problemas complexos e criar soluções eficientes que atendam às necessidades dos usuários. Estou sempre buscando aprender novas tecnologias e aprimorar minhas habilidades para entregar o melhor resultado possível.",
-    "en": "I am a Software Engineer with experience in various technologies, focused on backend and API development. I have a passion for solving complex problems and creating efficient solutions that meet user needs. I am always looking to learn new technologies and improve my skills to deliver the best possible results."
+    "pt-BR": "Construo backends, APIs e infraestrutura que escalam. Tenho experiência com arquiteturas multi-tenant, autenticação, controle de acesso e mensageria — sempre com foco em sistemas observáveis e fáceis de manter. Trabalho principalmente com TypeScript e Go, e uso Node.js, MongoDB, PostgreSQL, RabbitMQ e Docker no dia a dia.",
+    "en": "I build backends, APIs, and infrastructure that scale. I have experience with multi-tenant architectures, authentication, access control, and messaging — always focused on systems that are observable and easy to maintain. My main languages are TypeScript and Go, with daily use of Node.js, MongoDB, PostgreSQL, RabbitMQ, and Docker."
   },
   "skills": [
     {
@@ -87,8 +87,14 @@
     {
       "name": "React",
       "icon": "react",
+      "pct": 60,
+      "category": "frontend"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss",
       "pct": 50,
-      "category": "tool"
+      "category": "frontend"
     }
   ],
   "projects": [
@@ -140,8 +146,8 @@
         "en": "Migrash"
       },
       "desc": {
-        "pt-BR": "Migrash é uma ferramenta de migração SQL simples e agnóstica à linguagem. Projetada para ser simples e fácil de usar, desenvolvida em Go, integra-se perfeitamente em pipelines de CI/CD para implantação sem esforço.",
-        "en": "Migrash is a language-agnostic simple SQL migration tool. It is designed to be simple and easy to use. Developed in Go, it seamlessly integrates into CI/CD pipelines for effortless deployment."
+        "pt-BR": "Ferramenta de migração SQL agnóstica à linguagem, desenvolvida em Go. Sem dependências externas, integra-se a qualquer pipeline de CI/CD com um único binário.",
+        "en": "Language-agnostic SQL migration tool written in Go. No external dependencies — integrates into any CI/CD pipeline with a single binary."
       },
       "link": "https://github.com/Psykka/migrash",
       "year": 2024,

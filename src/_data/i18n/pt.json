@@ -11,7 +11,8 @@
     "skillCategories": {
       "language": "Linguagens",
       "tool": "Ferramentas",
-      "database": "Bancos de dados"
+      "database": "Bancos de dados",
+      "frontend": "Frontend"
     },
     "featuredProjects": "Projetos em destaque",
     "viewCode": "Ver código",

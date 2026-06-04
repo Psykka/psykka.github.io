@@ -50,6 +50,8 @@
         <div class="cv-header__links">
           <a href="{{ cv.personal.github_url }}">github.com/{{ cv.personal.github }}</a>
           <span class="cv-header__sep">|</span>
+          <a href="{{ cv.personal.site }}">{{ cv.personal.site | replace("https://", "") }}</a>
+          <span class="cv-header__sep">|</span>
           <a href="{{ cv.personal.linkedin_url }}">linkedin.com/in/{{ cv.personal.linkedin }}</a>
         </div>
       </header>

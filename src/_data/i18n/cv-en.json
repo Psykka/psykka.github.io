@@ -1,6 +1,6 @@
 {
     "meta": {
-        "last_updated": "May 2026",
+        "last_updated": "June 2026",
         "lang": "en"
     },
     "labels": {
@@ -31,9 +31,10 @@
         "github": "Psykka",
         "github_url": "https://github.com/Psykka",
         "linkedin": "vinicius-augusto-alves-80b1881b1",
-        "linkedin_url": "https://www.linkedin.com/in/vinicius-augusto-alves-80b1881b1/"
+        "linkedin_url": "https://www.linkedin.com/in/vinicius-augusto-alves-80b1881b1/",
+        "site": "https://psykka.github.io"
     },
-    "summary": "Software developer with experience in backend and frontend applications, as well as solutions involving automation and artificial intelligence. Combining technology and platform integration to create scalable and efficient solutions.",
+    "summary": "Backend-focused Software Engineer who takes products from architecture to production. I design and own high-throughput, event-driven systems — currently processing around 100k real-time events per minute — and build applied AI and automation that removes manual work. Comfortable across the full stack (Go, TypeScript, React) and down to embedded hardware, I favor clean, DDD-driven architectures that stay lean as they scale.",
     "experience": [
         {
             "title": "Software Engineer",
@@ -44,19 +45,23 @@
             "end": null,
             "subtitle": "Security & Condominium Management Platform",
             "highlights": [
-                "Building a platform focused on security companies, condominiums, and call centers, delivering solutions that integrate telephony, access control, and automation, including digital concierge systems and QR Code-based authentication",
-                "Ensuring reliable, scalable, and stable communication between systems and platform event flows, even under high usage volume and external instabilities",
-                "Development of standardized internal libraries, making it easier to create new services and ensuring safer and more consistent integrations",
-                "Creation of services responsible for receiving, processing, and handling real-time events, with special attention to resilience and automatic recovery in case of failures",
-                "Implementation of data capture, transformation, and storage flows, ensuring organization, consistency, and traceability of information",
-                "Active participation in the development of backend features focused on real-time operations, directly supporting the platform's operational routines",
-                "Maintenance and evolution of existing systems: fixes, continuous improvements, performance tuning, and operational support"
+                "As the principal backend developer in a lean 4-person team, I define system architecture and own services end-to-end — from design to production — applying DDD and clean architecture to high-throughput, real-time systems",
+                "Designed and built a real-time telemetry pipeline that ingests status events from PBX extensions and interphones across Brazil (~100k events/minute), buffered through RabbitMQ with dead-letter queues and streamed live to the frontend by a horizontally scalable consumer service",
+                "Extended that pipeline into a bidirectional control channel, letting operators send commands back to any PBX in the fleet directly from the frontend",
+                "Built end-to-end the Go agent behind a new embedded product: an on-premise service hub for condominiums running on Mikrotik/RouterOS ARM hardware, managing an embedded PBX, interphones and telephony trunks while orchestrating cameras, VPN and on-demand network port exposure (a self-hosted ngrok/no-ip equivalent) — now shipping to its first customers",
+                "Developed a lightweight RTSP recording service with FFmpeg and a camera-bypass layer that exposes streams over HTTP/HLS",
+                "Built standardized internal libraries that accelerate new-service creation and enforce safer, more consistent integrations across the platform",
+                "Sustain services running across the platform's production fleet, supporting 70k+ registered extensions/interphones and 1,000+ condominiums"
             ],
             "stack": [
+                "Go",
                 "TypeScript",
                 "Asterisk AMI",
+                "RabbitMQ",
                 "MongoDB",
-                "SQLite"
+                "SQLite",
+                "FFmpeg",
+                "RouterOS"
             ]
         },
         {
@@ -68,12 +73,12 @@
             "end": "2025-05",
             "subtitle": "AI-Powered Automated Customer Service Platform",
             "highlights": [
-                "Development and evolution of intelligent features for an AI-powered customer service platform, with WhatsApp integration and OpenAI technologies",
-                "Created generative AI solutions: automatic user classification (auto-tagging), intelligent lead qualification, dynamic report generation with strategic insights",
-                "Developed conversation key point identification (mark points) and automatic webhook triggering for external integrations",
-                "Maintained frontend and backend, ensuring application stability and performance",
-                "Implemented agile integrations with external platforms using low-code tools",
-                "Worked with agile methodologies (SCRUM) in a scalable Azure environment, using message queues, logs, and API Management"
+                "Developed and evolved AI features for a customer service platform integrated with WhatsApp and OpenAI, designed to resolve interactions automatically and escalate to humans only when strictly necessary",
+                "Built generative AI solutions: automatic user classification (auto-tagging), lead qualification, and dynamic report generation with strategic insights",
+                "Implemented automated active and passive follow-up (re-engaging leads after hours or days of silence) and conversation key-point detection (mark points) with webhook triggering for external integrations",
+                "Maintained both frontend (React) and backend (Node.js/TypeScript), safeguarding application stability and performance",
+                "Delivered fast integrations with external platforms using low-code tooling",
+                "Worked in an agile (SCRUM) team on a scalable Azure stack using message queues, centralized logs, and API Management"
             ],
             "stack": [
                 "Node.js",
@@ -92,8 +97,8 @@
             "end": "2023-12",
             "subtitle": "Budget Management System",
             "highlights": [
-                "Developed a program with interface to register clients, manage budgets, and organize invoices",
-                "Created an intuitive and simple interface to facilitate user experience"
+                "Built a cross-platform desktop application (Svelte + Tauri/Rust) for client registration, budget management, and invoice organization",
+                "Designed a clean, intuitive interface (prototyped in Figma) focused on ease of use for non-technical users"
             ],
             "stack": [
                 "Svelte",
@@ -132,16 +137,17 @@
             "url": "https://github.com/Psykka/Skytable",
             "year": 2025,
             "highlights": [
-                "Development of a BaaS platform in Go focused on providing generic backend for applications",
-                "Product core: relational modeling in PostgreSQL for user management, organizations, workspaces, and API Keys",
-                "User collections: MongoDB integration for dynamic storage, with schema validation and advanced filtering via query string",
-                "REST API: endpoints for registration, authentication via API Key (Argon2 hash), and organization management",
-                "Architecture: Docker Compose with PostgreSQL + MongoDB, documentation in Postman/OpenAPI"
+                "Backend-as-a-Service platform in Go that provides a generic, ready-to-use backend for applications",
+                "Relational core in PostgreSQL (modeled with SQLC) for users, organizations, workspaces, and API Keys",
+                "User collections backed by MongoDB for dynamic storage, with schema validation and advanced filtering via query string",
+                "REST API for registration, API Key authentication (Argon2 hashing), and organization management, documented via OpenAPI/Swagger",
+                "Containerized architecture with Docker Compose (PostgreSQL + MongoDB) and a Taskfile-driven development workflow"
             ],
             "stack": [
                 "Go",
                 "PostgreSQL",
                 "MongoDB",
+                "SQLC",
                 "OpenAPI/Swagger",
                 "Docker Compose"
             ]
@@ -151,10 +157,10 @@
             "url": "https://github.com/Psykka/migrash",
             "year": 2024,
             "highlights": [
-                "Database migration tool, simple and language-agnostic, developed in Go",
-                "Supported databases: PostgreSQL, MySQL/MariaDB, and SQLite",
-                "Features: creation and application of migrations (up, down, redo, reset), status control, and rollback",
-                "Flexible configuration via DATABASE_URL or .migrashrc file"
+                "Lightweight, language-agnostic database migration tool written in Go",
+                "Supports PostgreSQL, MySQL/MariaDB, and SQLite out of the box",
+                "Full migration lifecycle: up, down, redo, reset, status control, and rollback",
+                "Flexible configuration via DATABASE_URL or a .migrashrc file"
             ],
             "stack": [
                 "Go",
@@ -168,7 +174,7 @@
             "url": "https://github.com/Psykka/CUF",
             "year": 2023,
             "highlights": [
-                "System for supplier registration, products and services with purchase order creation"
+                "Registry system for suppliers, products, and services with purchase order creation"
             ],
             "stack": [
                 "HTML",
@@ -184,9 +190,9 @@
             "url": "https://github.com/Gorillas-Team/Atlas",
             "year": 2025,
             "highlights": [
-                "Discord bot with real-time music playback functionality in voice channels",
-                "Music search and playback from links or keywords, with simple control commands",
-                "API manipulation, audio streaming, and playback queue management"
+                "Discord bot for real-time music playback in voice channels",
+                "Search and play tracks from links or keywords with simple control commands",
+                "Audio streaming, external API handling, and playback queue management via Lavalink"
             ],
             "stack": [
                 "Node.js",
@@ -200,8 +206,8 @@
             "url": "https://github.com/Psykka/SFA",
             "year": 2019,
             "highlights": [
-                "Web system developed as a final course project in high school (2019) for managing teacher absences and lateness",
-                "First fullstack project with user authentication, relational database persistence, and administrative interface"
+                "Web system built as a high school capstone project (2019) to manage teacher absences and lateness",
+                "First fullstack project, with user authentication, relational persistence, and an administrative interface"
             ],
             "stack": [
                 "PHP",
@@ -229,7 +235,9 @@
             "Node.js",
             "ASP.NET",
             "REST API",
-            "WebSockets"
+            "WebSockets",
+            "Event-Driven Architecture",
+            "Microservices"
         ],
         "databases": [
             "PostgreSQL",
@@ -242,6 +250,7 @@
             "Docker",
             "Docker Compose",
             "CI/CD",
+            "RabbitMQ",
             "Message Queues"
         ],
         "ai_automation": [
@@ -254,7 +263,9 @@
             "SCRUM",
             "Agile",
             "Git",
-            "API Management"
+            "API Management",
+            "DDD",
+            "Clean Architecture"
         ]
     },
     "languages": [
@@ -264,7 +275,7 @@
         },
         {
             "language": "English",
-            "level": "Intermediate"
+            "level": "Professional working proficiency"
         }
     ]
 }

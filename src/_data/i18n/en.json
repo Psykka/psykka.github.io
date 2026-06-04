@@ -11,7 +11,8 @@
     "skillCategories": {
       "language": "Languages",
       "tool": "Tools",
-      "database": "Databases"
+      "database": "Databases",
+      "frontend": "Frontend"
     },
     "featuredProjects": "Featured projects",
     "viewCode": "View code",
