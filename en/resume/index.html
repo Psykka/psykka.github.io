@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vinícius Augusto Alves — Software Engineer</title>
-    <meta name="description" content="Software developer with experience in backend and frontend applications, as well as solutions involving automation and artificial intelligence. Combining technology and platform integration to create scalable and efficient solutions.">
+    <meta name="description" content="Backend-focused Software Engineer who takes products from architecture to production. I design and own high-throughput, event-driven systems — currently processing around 100k real-time events per minute — and build applied AI and automation that removes manual work. Comfortable across the full stack (Go, TypeScript, React) and down to embedded hardware, I favor clean, DDD-driven architectures that stay lean as they scale.">
     <link rel="icon" href="/favicon.ico" sizes="any"/>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
@@ -47,6 +47,8 @@
         <div class="cv-header__links">
           <a href="https://github.com/Psykka">github.com/Psykka</a>
           <span class="cv-header__sep">|</span>
+          <a href="https://psykka.github.io">psykka.github.io</a>
+          <span class="cv-header__sep">|</span>
           <a href="https://www.linkedin.com/in/vinicius-augusto-alves-80b1881b1/">linkedin.com/in/vinicius-augusto-alves-80b1881b1</a>
         </div>
       </header>
@@ -54,7 +56,7 @@
       <section class="cv-section">
         <h2 class="cv-section__title">Professional Summary</h2>
         <hr class="cv-section__rule">
-        <p class="cv-summary">Software developer with experience in backend and frontend applications, as well as solutions involving automation and artificial intelligence. Combining technology and platform integration to create scalable and efficient solutions.</p>
+        <p class="cv-summary">Backend-focused Software Engineer who takes products from architecture to production. I design and own high-throughput, event-driven systems — currently processing around 100k real-time events per minute — and build applied AI and automation that removes manual work. Comfortable across the full stack (Go, TypeScript, React) and down to embedded hardware, I favor clean, DDD-driven architectures that stay lean as they scale.</p>
       </section>
       
       <section class="cv-section">
@@ -71,23 +73,23 @@
             
             <ul class="cv-highlights">
               
-                <li>Building a platform focused on security companies, condominiums, and call centers, delivering solutions that integrate telephony, access control, and automation, including digital concierge systems and QR Code-based authentication</li>
+                <li>As the principal backend developer in a lean 4-person team, I define system architecture and own services end-to-end — from design to production — applying DDD and clean architecture to high-throughput, real-time systems</li>
               
-                <li>Ensuring reliable, scalable, and stable communication between systems and platform event flows, even under high usage volume and external instabilities</li>
+                <li>Designed and built a real-time telemetry pipeline that ingests status events from PBX extensions and interphones across Brazil (~100k events/minute), buffered through RabbitMQ with dead-letter queues and streamed live to the frontend by a horizontally scalable consumer service</li>
               
-                <li>Development of standardized internal libraries, making it easier to create new services and ensuring safer and more consistent integrations</li>
+                <li>Extended that pipeline into a bidirectional control channel, letting operators send commands back to any PBX in the fleet directly from the frontend</li>
               
-                <li>Creation of services responsible for receiving, processing, and handling real-time events, with special attention to resilience and automatic recovery in case of failures</li>
+                <li>Built end-to-end the Go agent behind a new embedded product: an on-premise service hub for condominiums running on Mikrotik/RouterOS ARM hardware, managing an embedded PBX, interphones and telephony trunks while orchestrating cameras, VPN and on-demand network port exposure (a self-hosted ngrok/no-ip equivalent) — now shipping to its first customers</li>
               
-                <li>Implementation of data capture, transformation, and storage flows, ensuring organization, consistency, and traceability of information</li>
+                <li>Developed a lightweight RTSP recording service with FFmpeg and a camera-bypass layer that exposes streams over HTTP/HLS</li>
               
-                <li>Active participation in the development of backend features focused on real-time operations, directly supporting the platform&#39;s operational routines</li>
+                <li>Built standardized internal libraries that accelerate new-service creation and enforce safer, more consistent integrations across the platform</li>
               
-                <li>Maintenance and evolution of existing systems: fixes, continuous improvements, performance tuning, and operational support</li>
+                <li>Sustain services running across the platform&#39;s production fleet, supporting 70k+ registered extensions/interphones and 1,000+ condominiums</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
-                TypeScript, Asterisk AMI, MongoDB, SQLite</li>
+                Go, TypeScript, Asterisk AMI, RabbitMQ, MongoDB, SQLite, FFmpeg, RouterOS</li>
             </ul>
           </div>
         
@@ -101,17 +103,17 @@
             
             <ul class="cv-highlights">
               
-                <li>Development and evolution of intelligent features for an AI-powered customer service platform, with WhatsApp integration and OpenAI technologies</li>
+                <li>Developed and evolved AI features for a customer service platform integrated with WhatsApp and OpenAI, designed to resolve interactions automatically and escalate to humans only when strictly necessary</li>
               
-                <li>Created generative AI solutions: automatic user classification (auto-tagging), intelligent lead qualification, dynamic report generation with strategic insights</li>
+                <li>Built generative AI solutions: automatic user classification (auto-tagging), lead qualification, and dynamic report generation with strategic insights</li>
               
-                <li>Developed conversation key point identification (mark points) and automatic webhook triggering for external integrations</li>
+                <li>Implemented automated active and passive follow-up (re-engaging leads after hours or days of silence) and conversation key-point detection (mark points) with webhook triggering for external integrations</li>
               
-                <li>Maintained frontend and backend, ensuring application stability and performance</li>
+                <li>Maintained both frontend (React) and backend (Node.js/TypeScript), safeguarding application stability and performance</li>
               
-                <li>Implemented agile integrations with external platforms using low-code tools</li>
+                <li>Delivered fast integrations with external platforms using low-code tooling</li>
               
-                <li>Worked with agile methodologies (SCRUM) in a scalable Azure environment, using message queues, logs, and API Management</li>
+                <li>Worked in an agile (SCRUM) team on a scalable Azure stack using message queues, centralized logs, and API Management</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
@@ -129,9 +131,9 @@
             
             <ul class="cv-highlights">
               
-                <li>Developed a program with interface to register clients, manage budgets, and organize invoices</li>
+                <li>Built a cross-platform desktop application (Svelte + Tauri/Rust) for client registration, budget management, and invoice organization</li>
               
-                <li>Created an intuitive and simple interface to facilitate user experience</li>
+                <li>Designed a clean, intuitive interface (prototyped in Figma) focused on ease of use for non-technical users</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
@@ -188,19 +190,19 @@
             </div>
             <ul class="cv-highlights">
               
-                <li>Development of a BaaS platform in Go focused on providing generic backend for applications</li>
+                <li>Backend-as-a-Service platform in Go that provides a generic, ready-to-use backend for applications</li>
               
-                <li>Product core: relational modeling in PostgreSQL for user management, organizations, workspaces, and API Keys</li>
+                <li>Relational core in PostgreSQL (modeled with SQLC) for users, organizations, workspaces, and API Keys</li>
               
-                <li>User collections: MongoDB integration for dynamic storage, with schema validation and advanced filtering via query string</li>
+                <li>User collections backed by MongoDB for dynamic storage, with schema validation and advanced filtering via query string</li>
               
-                <li>REST API: endpoints for registration, authentication via API Key (Argon2 hash), and organization management</li>
+                <li>REST API for registration, API Key authentication (Argon2 hashing), and organization management, documented via OpenAPI/Swagger</li>
               
-                <li>Architecture: Docker Compose with PostgreSQL + MongoDB, documentation in Postman/OpenAPI</li>
+                <li>Containerized architecture with Docker Compose (PostgreSQL + MongoDB) and a Taskfile-driven development workflow</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
-                Go, PostgreSQL, MongoDB, OpenAPI/Swagger, Docker Compose</li>
+                Go, PostgreSQL, MongoDB, SQLC, OpenAPI/Swagger, Docker Compose</li>
             </ul>
           </div>
         
@@ -213,13 +215,13 @@
             </div>
             <ul class="cv-highlights">
               
-                <li>Database migration tool, simple and language-agnostic, developed in Go</li>
+                <li>Lightweight, language-agnostic database migration tool written in Go</li>
               
-                <li>Supported databases: PostgreSQL, MySQL/MariaDB, and SQLite</li>
+                <li>Supports PostgreSQL, MySQL/MariaDB, and SQLite out of the box</li>
               
-                <li>Features: creation and application of migrations (up, down, redo, reset), status control, and rollback</li>
+                <li>Full migration lifecycle: up, down, redo, reset, status control, and rollback</li>
               
-                <li>Flexible configuration via DATABASE_URL or .migrashrc file</li>
+                <li>Flexible configuration via DATABASE_URL or a .migrashrc file</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
@@ -236,7 +238,7 @@
             </div>
             <ul class="cv-highlights">
               
-                <li>System for supplier registration, products and services with purchase order creation</li>
+                <li>Registry system for suppliers, products, and services with purchase order creation</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
@@ -253,11 +255,11 @@
             </div>
             <ul class="cv-highlights">
               
-                <li>Discord bot with real-time music playback functionality in voice channels</li>
+                <li>Discord bot for real-time music playback in voice channels</li>
               
-                <li>Music search and playback from links or keywords, with simple control commands</li>
+                <li>Search and play tracks from links or keywords with simple control commands</li>
               
-                <li>API manipulation, audio streaming, and playback queue management</li>
+                <li>Audio streaming, external API handling, and playback queue management via Lavalink</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
@@ -274,9 +276,9 @@
             </div>
             <ul class="cv-highlights">
               
-                <li>Web system developed as a final course project in high school (2019) for managing teacher absences and lateness</li>
+                <li>Web system built as a high school capstone project (2019) to manage teacher absences and lateness</li>
               
-                <li>First fullstack project with user authentication, relational database persistence, and administrative interface</li>
+                <li>First fullstack project, with user authentication, relational persistence, and an administrative interface</li>
               
               <li>
                 <span class="fw-semibold">Stack:</span>
@@ -298,19 +300,19 @@
             React, Svelte, Figma</p>
           <p class="cv-skills__row">
             <span class="fw-semibold">Backend:</span>
-            Node.js, ASP.NET, REST API, WebSockets</p>
+            Node.js, ASP.NET, REST API, WebSockets, Event-Driven Architecture, Microservices</p>
           <p class="cv-skills__row">
             <span class="fw-semibold">Databases:</span>
             PostgreSQL, MongoDB, MySQL/MariaDB, SQLite</p>
           <p class="cv-skills__row">
             <span class="fw-semibold">Cloud &amp; DevOps:</span>
-            AWS/GCP/Azure, Docker, Docker Compose, CI/CD, Message Queues</p>
+            AWS/GCP/Azure, Docker, Docker Compose, CI/CD, RabbitMQ, Message Queues</p>
           <p class="cv-skills__row">
             <span class="fw-semibold">AI &amp; Automation:</span>
             OpenAI API, Generative AI, Webhooks, Low-code Integrations</p>
           <p class="cv-skills__row">
             <span class="fw-semibold">Methodologies:</span>
-            SCRUM, Agile, Git, API Management</p>
+            SCRUM, Agile, Git, API Management, DDD, Clean Architecture</p>
         </div>
       </section>
       
@@ -325,14 +327,14 @@
           
             <p class="cv-languages__row">
               <span class="fw-semibold">English:</span>
-              Intermediate</p>
+              Professional working proficiency</p>
           
         </div>
       </section>
     </main>
     <footer class="cv-footer">
       Last updated in
-      May 2026
+      June 2026
     </footer>
     <script>
       (function () {
