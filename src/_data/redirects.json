@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "in",
+    "label": "LinkedIn",
+    "url": "https://linkedin.com/in/vinicius-augusto-alves-80b1881b1"
+  },
+  {
+    "slug": "github",
+    "label": "GitHub",
+    "url": "https://github.com/Psykka"
+  },
+  {
+    "slug": "cv",
+    "label": "Resume",
+    "url": "/en/resume"
+  }
+]

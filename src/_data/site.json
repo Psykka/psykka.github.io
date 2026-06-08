@@ -13,14 +13,8 @@
   },
   "skills": [
     {
-      "name": "TypeScript",
+      "name": "TypeScript / JavaScript",
       "icon": "typescript",
-      "pct": 100,
-      "category": "language"
-    },
-    {
-      "name": "JavaScript",
-      "icon": "javascript",
       "pct": 100,
       "category": "language"
     },
