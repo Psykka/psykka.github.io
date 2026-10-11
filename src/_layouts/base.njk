@@ -65,6 +65,10 @@
         </span>
       </div>
     </footer>
+    <button type="button" id="back-to-top" aria-label="{{ 'nav.backToTop' | t(lang) }}" title="{{ 'nav.backToTop' | t(lang) }}" class="fixed bottom-12 right-6 z-50 flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-700 bg-zinc-900 text-sm text-zinc-400 hover:text-white hover:border-zinc-500 shadow-lg transition-all duration-300 cursor-pointer opacity-0 translate-y-2 pointer-events-none">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      <span>{{ 'nav.backToTop' | t(lang) }}</span>
+    </button>
     <script src="/assets/lucide.min.js"></script>
     <script>
       lucide.createIcons();
@@ -79,6 +83,19 @@
           root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
           try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
           syncMeta();
+        });
+      })();
+      (function () {
+        var btn = document.getElementById("back-to-top");
+        var hidden = ["opacity-0", "translate-y-2", "pointer-events-none"];
+        function update() {
+          var show = window.scrollY > 600;
+          hidden.forEach(function (c) { btn.classList.toggle(c, ! show); });
+        }
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+        btn.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
         });
       })();
       (function () {

@@ -3,7 +3,8 @@
     "blog": "Blog",
     "resume": "Currículo",
     "contact": "Contato",
-    "toggleTheme": "Alternar tema"
+    "toggleTheme": "Alternar tema",
+    "backToTop": "Voltar ao topo"
   },
   "home": {
     "greeting": "Olá, eu sou",
