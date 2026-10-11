@@ -1,6 +1,6 @@
 {
     "meta": {
-        "last_updated": "Junho de 2026",
+        "last_updated": "Outubro de 2026",
         "lang": "pt-BR"
     },
     "labels": {
@@ -115,7 +115,7 @@
             "institution": "Fatec Taquaritinga",
             "degree": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
             "start": "2021-01",
-            "end": null,
+            "end": "2026-10",
             "highlights": [
                 "Curso de ensino superior focado em análise, desenvolvimento, manutenção e implementação de sistemas de software",
                 "Abrange programação, bancos de dados, engenharia de software, redes e práticas de desenvolvimento ágil"

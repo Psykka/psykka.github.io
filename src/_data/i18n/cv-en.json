@@ -1,6 +1,6 @@
 {
     "meta": {
-        "last_updated": "June 2026",
+        "last_updated": "October 2026",
         "lang": "en"
     },
     "labels": {
@@ -115,7 +115,7 @@
             "institution": "Fatec Taquaritinga",
             "degree": "Associate Degree in Systems Analysis and Development",
             "start": "2021-01",
-            "end": null,
+            "end": "2026-10",
             "highlights": [
                 "Higher education program focused on analysis, development, maintenance, and implementation of software systems",
                 "Covers programming, databases, software engineering, networks, and agile development practices"
