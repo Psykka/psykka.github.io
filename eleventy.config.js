@@ -61,7 +61,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("postsByLang", (posts, lang) =>
-    posts.filter((p) => p.data.lang === lang)
+    (posts ?? []).filter((p) => p.data.lang === lang)
   );
 
   eleventyConfig.addFilter("readableDate", (date, lang) => {
@@ -70,7 +70,35 @@ export default function (eleventyConfig) {
       day: "2-digit",
       month: "long",
       year: "numeric",
+      timeZone: "UTC",
     });
+  });
+
+  eleventyConfig.addFilter("monthKey", (date) =>
+    new Date(date).toISOString().slice(0, 7)
+  );
+
+  eleventyConfig.addFilter("postArchive", (posts, lang) => {
+    const locale = lang === "en" ? "en-US" : "pt-BR";
+    const years = new Map();
+    for (const post of posts) {
+      const date = new Date(post.date);
+      const year = date.getUTCFullYear();
+      const key = date.toISOString().slice(0, 7);
+      if (!years.has(year)) years.set(year, new Map());
+      const months = years.get(year);
+      if (!months.has(key)) {
+        const label = date.toLocaleDateString(locale, { month: "long", timeZone: "UTC" });
+        months.set(key, { key, label, count: 0 });
+      }
+      months.get(key).count++;
+    }
+    return [...years]
+      .sort(([a], [b]) => b - a)
+      .map(([year, months]) => ({
+        year,
+        months: [...months.values()].sort((a, b) => b.key.localeCompare(a.key)),
+      }));
   });
 
   eleventyConfig.addFilter("year", () => new Date().getFullYear());

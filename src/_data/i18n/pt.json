@@ -22,7 +22,9 @@
   },
   "blog": {
     "heading": "Blog",
-    "noPosts": "Nenhum post ainda."
+    "noPosts": "Nenhum post ainda.",
+    "archive": "Arquivo",
+    "all": "Todos"
   },
   "contact": {
     "heading": "Contato",

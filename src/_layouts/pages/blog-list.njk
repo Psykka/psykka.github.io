@@ -5,18 +5,60 @@ layout: base.njk
 <h1 class="text-3xl font-bold mb-10">{{ "blog.heading" | t(lang) }}</h1>
 {% set posts = collections.post | postsByLang(lang) %}
 {% if posts.length %}
-  <ul class="flex flex-col gap-px border border-zinc-800 rounded-lg overflow-hidden">
-    {% for post in posts | reverse %}
-      <li class="bg-zinc-900">
-        <a href="{{ post.url }}" class="flex items-center justify-between px-5 py-4 hover:bg-zinc-800 transition-colors">
-          <span class="font-medium">{{ post.data.title }}</span>
-          <time class="text-sm text-zinc-500" datetime="{{ post.date | htmlDateString }}">
-            {{ post.date | readableDate(lang) }}
-          </time>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
+  <div class="flex flex-col-reverse gap-10 md:grid md:grid-cols-[1fr_10rem]">
+    <ul id="post-list" class="flex flex-col gap-px border border-zinc-800 rounded-lg overflow-hidden self-start w-full">
+      {% for post in posts | reverse %}
+        <li class="bg-zinc-900" data-month="{{ post.date | monthKey }}">
+          <a href="{{ post.url }}" class="flex items-center justify-between gap-4 px-5 py-4 hover:bg-zinc-800 transition-colors">
+            <span class="font-medium">{{ post.data.title }}</span>
+            <time class="text-sm text-zinc-500 shrink-0" datetime="{{ post.date | htmlDateString }}">
+              {{ post.date | readableDate(lang) }}
+            </time>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <aside class="text-sm md:sticky md:top-8 self-start">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-4">{{ "blog.archive" | t(lang) }}</h2>
+      <nav id="post-archive" class="flex flex-col gap-4">
+        <a href="#" data-filter="" class="text-zinc-400 hover:text-white transition-colors data-[active]:text-white">{{ "blog.all" | t(lang) }} <span class="text-zinc-600">({{ posts.length }})</span></a>
+        {% for group in posts | postArchive(lang) %}
+          <div>
+            <p class="font-mono text-zinc-300 mb-1.5">{{ group.year }}</p>
+            <ul class="flex flex-col gap-1 border-l border-zinc-800 pl-3">
+              {% for month in group.months %}
+                <li>
+                  <a href="#{{ month.key }}" data-filter="{{ month.key }}" class="capitalize text-zinc-400 hover:text-white transition-colors data-[active]:text-white">{{ month.label }} <span class="text-zinc-600">({{ month.count }})</span></a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </nav>
+    </aside>
+  </div>
+  <script>
+    (function () {
+      var items = document.querySelectorAll("#post-list [data-month]");
+      var links = document.querySelectorAll("#post-archive [data-filter]");
+      function apply() {
+        var month = location.hash.slice(1);
+        items.forEach(function (li) { li.hidden = !!month && li.dataset.month !== month; });
+        links.forEach(function (a) { a.toggleAttribute("data-active", a.dataset.filter === month); });
+      }
+      links.forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          if (a.dataset.filter) return;
+          e.preventDefault();
+          history.replaceState(null, "", location.pathname);
+          apply();
+        });
+      });
+      window.addEventListener("hashchange", apply);
+      apply();
+    })();
+  </script>
 {% else %}
   <p class="text-zinc-500">{{ "blog.noPosts" | t(lang) }}</p>
 {% endif %}
