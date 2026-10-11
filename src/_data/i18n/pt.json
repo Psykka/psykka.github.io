@@ -2,7 +2,8 @@
   "nav": {
     "blog": "Blog",
     "resume": "Currículo",
-    "contact": "Contato"
+    "contact": "Contato",
+    "toggleTheme": "Alternar tema"
   },
   "home": {
     "greeting": "Olá, eu sou",
@@ -43,5 +44,8 @@
     "intro": "Versão atualizada para download.",
     "download": "Baixar currículo (PDF)",
     "file": "/assets/curriculo.pdf"
+  },
+  "footer": {
+    "rights": "Todos os direitos reservados"
   }
 }

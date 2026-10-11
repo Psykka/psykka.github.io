@@ -2,7 +2,8 @@
   "nav": {
     "blog": "Blog",
     "resume": "Resume",
-    "contact": "Contact"
+    "contact": "Contact",
+    "toggleTheme": "Toggle theme"
   },
   "home": {
     "greeting": "Hi, I'm",
@@ -43,5 +44,8 @@
     "intro": "Up-to-date version available for download.",
     "download": "Download resume (PDF)",
     "file": "/assets/resume.pdf"
+  },
+  "footer": {
+    "rights": "All Rights Reserved"
   }
 }
