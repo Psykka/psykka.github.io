@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Como fiz este blog com 11ty (e por que foi tão rápido) | Vinicius A. Alves</title>
+    <script>
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem("theme"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="author" href="/humans.txt"/>
+    <link rel="stylesheet" href="/assets/style.css"/>
+    <link rel="stylesheet" href="/assets/prism-tomorrow.css"/>
+    <link rel="icon" href="/favicon.ico" sizes="any"/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <meta name="theme-color" content="#000000"/>
+    
+      
+        <link rel="alternate" hreflang="pt-BR" href="/blog/posts/pt-BR/como-fiz-este-blog-com-11ty/"/>
+        <link rel="alternate" hreflang="en" href="/blog/posts/en/how-i-built-this-blog-with-11ty/"/>
+      
+    
+  </head>
+  <body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 font-sans antialiased">
+    <header class="border-b border-zinc-800">
+      <nav class="max-w-3xl mx-auto px-6 py-4 flex gap-6 text-sm">
+        <a href="/" class="font-semibold text-white hover:text-zinc-300 transition-colors">Vinicius A. Alves</a>
+        <div class="flex gap-4 ml-auto items-center">
+          <a href="/" class="text-zinc-400 hover:text-white transition-colors">Home</a>
+          <a href="/blog/" class="text-zinc-400 hover:text-white transition-colors">Blog</a>
+          <a href="/curriculo/" class="text-zinc-400 hover:text-white transition-colors">Currículo</a>
+          <a href="/contato/" class="text-zinc-400 hover:text-white transition-colors">Contato</a>
+          
+            <a href="/blog/posts/en/how-i-built-this-blog-with-11ty/" data-lang-switch="en" class="ml-2 px-2.5 py-1 rounded-md border border-zinc-700 text-zinc-400 hover:text-white hover:border-zinc-500 text-xs font-mono transition-colors">EN</a>
+          
+          <a href="https://github.com/Psykka" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="flex text-lg text-zinc-400 hover:text-white transition-colors">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-label="GitHub" style="width:1em;height:1em;display:inline-block;vertical-align:-0.125em;fill:currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <button type="button" id="theme-toggle" aria-label="Alternar tema" title="Alternar tema" class="flex text-zinc-400 hover:text-white transition-colors cursor-pointer">
+            <i data-lucide="sun" class="theme-icon-sun w-[18px] h-[18px]"></i>
+            <i data-lucide="moon" class="theme-icon-moon w-[18px] h-[18px]"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main class="flex-1 max-w-3xl mx-auto w-full px-6 py-16">
+      
+
+
+
+<article class="prose prose-zinc dark:prose-invert max-w-none">
+  <header class="not-prose mb-10 pb-8 border-b border-zinc-800">
+    <h1 class="text-3xl font-bold text-white mb-4 leading-tight tracking-tight">Como fiz este blog com 11ty (e por que foi tão rápido)</h1>
+    <div class="flex items-center gap-2 text-sm text-zinc-500">
+      <time datetime="2026-10-11">11 de outubro de 2026</time>
+      <span class="text-zinc-700" aria-hidden="true">·</span>
+      <span class="text-zinc-400">Vinicius A. Alves</span>
+      <span class="text-zinc-700" aria-hidden="true">·</span>
+      <details class="tldr relative" id="tldr">
+        <summary title="Resumir com IA" class="list-none cursor-pointer select-none text-zinc-300 underline underline-offset-4 decoration-zinc-600 hover:text-white hover:decoration-zinc-400 transition-colors">TL;DR</summary>
+        <div class="absolute left-0 top-full mt-2 z-40 min-w-48 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 shadow-lg">
+          <p class="px-3 pt-1 pb-2 text-xs text-zinc-500">Resumir este post com</p>
+          <a href="https://claude.ai/new?q=Please%20open%20this%20URL%20with%20web%20search%20and%20read%20the%20full%20article%3A%0Ahttps%3A%2F%2Fpsykka.github.io%2Fblog%2Fposts%2Fpt-BR%2Fcomo-fiz-este-blog-com-11ty%2F%0A%0AAfter%20reading%20the%20real%20content%20of%20that%20article%2C%20do%20the%20following%3A%0A1)%20Summarize%20the%205%20most%20important%20points%20and%20the%20conclusion.%0A2)%20After%20the%20summary%2C%20tell%20the%20reader%20what%20key%20details%2C%20data%20and%20insights%20they%20are%20missing%20by%20not%20reading%20the%20full%20article.%20Be%20specific%20enough%20to%20make%20them%20curious.%0A3)%20Remind%20them%20they%20can%20keep%20asking%20follow-up%20questions%20about%20this%20article%20right%20here%20in%20this%20chat.%0A4)%20Suggest%20one%20good%20follow-up%20question%20they%20could%20ask%20as%20a%20starter." target="_blank" rel="noopener" class="block px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">Claude</a>
+          <a href="https://chatgpt.com/?q=Please%20open%20this%20URL%20with%20web%20search%20and%20read%20the%20full%20article%3A%0Ahttps%3A%2F%2Fpsykka.github.io%2Fblog%2Fposts%2Fpt-BR%2Fcomo-fiz-este-blog-com-11ty%2F%0A%0AAfter%20reading%20the%20real%20content%20of%20that%20article%2C%20do%20the%20following%3A%0A1)%20Summarize%20the%205%20most%20important%20points%20and%20the%20conclusion.%0A2)%20After%20the%20summary%2C%20tell%20the%20reader%20what%20key%20details%2C%20data%20and%20insights%20they%20are%20missing%20by%20not%20reading%20the%20full%20article.%20Be%20specific%20enough%20to%20make%20them%20curious.%0A3)%20Remind%20them%20they%20can%20keep%20asking%20follow-up%20questions%20about%20this%20article%20right%20here%20in%20this%20chat.%0A4)%20Suggest%20one%20good%20follow-up%20question%20they%20could%20ask%20as%20a%20starter." target="_blank" rel="noopener" class="block px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">ChatGPT</a>
+          <a href="https://grok.com/?q=Please%20open%20this%20URL%20with%20web%20search%20and%20read%20the%20full%20article%3A%0Ahttps%3A%2F%2Fpsykka.github.io%2Fblog%2Fposts%2Fpt-BR%2Fcomo-fiz-este-blog-com-11ty%2F%0A%0AAfter%20reading%20the%20real%20content%20of%20that%20article%2C%20do%20the%20following%3A%0A1)%20Summarize%20the%205%20most%20important%20points%20and%20the%20conclusion.%0A2)%20After%20the%20summary%2C%20tell%20the%20reader%20what%20key%20details%2C%20data%20and%20insights%20they%20are%20missing%20by%20not%20reading%20the%20full%20article.%20Be%20specific%20enough%20to%20make%20them%20curious.%0A3)%20Remind%20them%20they%20can%20keep%20asking%20follow-up%20questions%20about%20this%20article%20right%20here%20in%20this%20chat.%0A4)%20Suggest%20one%20good%20follow-up%20question%20they%20could%20ask%20as%20a%20starter." target="_blank" rel="noopener" class="block px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">Grok</a>
+        </div>
+      </details>
+    </div>
+  </header>
+  <p>Faz tempo que eu queria um lugar meu pra escrever. Não um Medium, não um LinkedIn. Um cantinho com o meu domínio, do meu jeito, que eu pudesse mexer quando desse vontade.</p>
+<p>O problema é que toda vez que eu começava, travava na mesma coisa: escolher a ferramenta. Next.js? Astro? Hugo? Gatsby? Cada uma vem com um monte de opinião, um monte de dependência, e quando você vê já passou o fim de semana configurando coisa e não escreveu uma linha.</p>
+<p>Dessa vez eu fui de <a href="https://www.11ty.dev/">11ty (Eleventy)</a>. E sinceramente, foi a melhor decisão que eu podia ter tomado.</p>
+<h2 id="por-que-11ty" tabindex="-1"><a class="header-anchor" href="#por-que-11ty"><i data-lucide="link-2" class="anchor-icon" aria-hidden="true"></i></a> Por que 11ty</h2>
+<p>O Eleventy é um gerador de site estático. Você joga arquivos numa pasta, ele transforma em HTML. Só isso.</p>
+<p>Não tem framework de frontend obrigatório, não tem JavaScript sendo enviado pro navegador sem você pedir, não tem &quot;jeito certo&quot; de organizar as pastas. Ele pega o que você deu e gera o site. O que me ganhou foi exatamente isso: ele sai da frente.</p>
+<p>O build inteiro deste site, com currículo, páginas em dois idiomas e o blog, roda em menos de um segundo na minha máquina.</p>
+<h2 id="como-est-organizado" tabindex="-1"><a class="header-anchor" href="#como-est-organizado"><i data-lucide="link-2" class="anchor-icon" aria-hidden="true"></i></a> Como está organizado</h2>
+<p>A estrutura ficou bem enxuta:</p>
+<pre><code>src/
+├── _layouts/        # templates Nunjucks
+├── _data/           # JSONs com textos, projetos, traduções
+├── blog/
+│   └── posts/
+│       ├── pt-BR/   # posts em português
+│       └── en/      # posts em inglês
+└── index.njk
+</code></pre>
+<p>Os layouts são em <a href="https://mozilla.github.io/nunjucks/">Nunjucks</a>, que é basicamente HTML com <code>{{ variáveis }}</code> e uns <code>for</code>/<code>if</code>. Se você já viu Jinja ou Liquid, já sabe usar.</p>
+<h2 id="um-post--s-um-arquivo-markdown" tabindex="-1"><a class="header-anchor" href="#um-post--s-um-arquivo-markdown"><i data-lucide="link-2" class="anchor-icon" aria-hidden="true"></i></a> Um post é só um arquivo Markdown</h2>
+<p>Essa é a parte que eu mais gosto. Pra escrever um post, eu crio um <code>.md</code> com um cabeçalho pequeno:</p>
+<pre class="language-markdown"><code class="language-markdown"><span class="token front-matter-block"><span class="token punctuation">---</span>
+<span class="token front-matter yaml language-yaml">title: Como fiz este blog com 11ty
+date: 2026-10-11</span>
+<span class="token punctuation">---</span></span>
+
+E aqui vai o texto.</code></pre>
+<p>E pronto. Não preciso dizer qual layout usar, nem que é um post, nem o idioma. Isso vem de um arquivo de dados que fica na pasta, tipo <code>pt-BR.json</code>:</p>
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"lang"</span><span class="token operator">:</span> <span class="token string">"pt-BR"</span><span class="token punctuation">,</span>
+  <span class="token property">"tags"</span><span class="token operator">:</span> <span class="token string">"post"</span><span class="token punctuation">,</span>
+  <span class="token property">"layout"</span><span class="token operator">:</span> <span class="token string">"pages/post.njk"</span>
+<span class="token punctuation">}</span></code></pre>
+<p>O 11ty aplica esse JSON em tudo que está dentro da pasta. Então qualquer arquivo que eu soltar em <code>posts/pt-BR/</code> já vira um post em português, com o layout certo, e entra automaticamente na coleção <code>post</code>.</p>
+<p>Pra listar os posts na página do blog, é só filtrar essa coleção pelo idioma:</p>
+<pre class="language-js"><code class="language-js">eleventyConfig<span class="token punctuation">.</span><span class="token function">addFilter</span><span class="token punctuation">(</span><span class="token string">"postsByLang"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token parameter">posts<span class="token punctuation">,</span> lang</span><span class="token punctuation">)</span> <span class="token operator">=></span>
+  <span class="token punctuation">(</span>posts <span class="token operator">??</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">filter</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">p</span><span class="token punctuation">)</span> <span class="token operator">=></span> p<span class="token punctuation">.</span>data<span class="token punctuation">.</span>lang <span class="token operator">===</span> lang<span class="token punctuation">)</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>Fiz também um scriptzinho (<code>pnpm new-post</code>) que pergunta o título em português e em inglês e já cria os dois arquivos ligados entre si. Preguiça bem aplicada.</p>
+<h2 id="o-resto-da-receita" tabindex="-1"><a class="header-anchor" href="#o-resto-da-receita"><i data-lucide="link-2" class="anchor-icon" aria-hidden="true"></i></a> O resto da receita</h2>
+<p>Algumas coisas que eu pluguei por cima, cada uma com poucas linhas de configuração:</p>
+<ul>
+<li><strong>Tailwind CSS</strong>: roda depois de cada build pelo evento <code>eleventy.after</code>. Sem PostCSS, sem bundler.</li>
+<li><strong>Syntax highlight</strong>: o plugin oficial do 11ty com Prism, que é o que deixa esses blocos de código coloridos.</li>
+<li><strong>Âncoras nos títulos</strong>: com <code>markdown-it-anchor</code>, passa o mouse num título e aparece o link pra copiar.</li>
+<li><strong>Dois idiomas</strong>: os textos ficam em JSONs (<code>pt.json</code>, <code>en.json</code>) e um filtro <code>t</code> busca a tradução certa.</li>
+</ul>
+<p>Nada disso exigiu mudar a estrutura do projeto. É tudo plugin ou filtro em cima do mesmo <code>eleventy.config.js</code>.</p>
+<h2 id="deploy" tabindex="-1"><a class="header-anchor" href="#deploy"><i data-lucide="link-2" class="anchor-icon" aria-hidden="true"></i></a> Deploy</h2>
+<p>O site mora no GitHub Pages. Uma GitHub Action roda a cada push na <code>main</code>: instala as dependências, roda o build e publica a pasta <code>_site</code> na branch <code>gh-pages</code>. Dei push, alguns segundos depois tá no ar. De graça.</p>
+<h2 id="valeu-a-pena" tabindex="-1"><a class="header-anchor" href="#valeu-a-pena"><i data-lucide="link-2" class="anchor-icon" aria-hidden="true"></i></a> Valeu a pena?</h2>
+<p>Muito. O que mais me surpreendeu foi o quanto eu passei escrevendo e o quão pouco passei brigando com ferramenta. Quando eu quis uma coisa nova, tipo esse arquivo de datas aí do lado da lista de posts, foi um filtro e um pedaço de template.</p>
+<p>Se você também tá adiando o seu blog porque não sabe que stack escolher, minha sugestão é: pega o 11ty, cria uma pasta com um Markdown e vê o que acontece. Provavelmente vai ser mais rápido do que você imagina.</p>
+
+</article>
+<script>
+  (function () {
+    var tldr = document.getElementById("tldr");
+    document.addEventListener("click", function (e) {
+      if (tldr.open && ! tldr.contains(e.target)) tldr.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") tldr.open = false;
+    });
+  })();
+</script>
+
+    </main>
+    <footer class="border-t border-zinc-800">
+      <div class="max-w-3xl mx-auto px-6 py-6 flex items-center gap-2 text-xs font-light text-zinc-600">
+        <span>&copy; 2025-2026 Vinicius A. Alves - Todos os direitos reservados</span>
+        <span class="font-mono select-none cursor-pointer" id="footer-divider">//</span>
+        <span id="footer-egg" class="opacity-0 pointer-events-none transition-opacity duration-500">
+          <i data-lucide="heart" class="inline w-3 h-3 text-rose-400 fill-rose-400 align-middle relative -top-px"></i> made with love by Psykka
+        </span>
+      </div>
+    </footer>
+    <button type="button" id="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo" class="fixed bottom-12 right-6 z-50 flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-zinc-700 bg-zinc-900 text-sm text-zinc-400 hover:text-white hover:border-zinc-500 shadow-lg transition-all duration-300 cursor-pointer opacity-0 translate-y-2 pointer-events-none">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+      <span>Voltar ao topo</span>
+    </button>
+    <script src="/assets/lucide.min.js"></script>
+    <script>
+      lucide.createIcons();
+      (function () {
+        var root = document.documentElement;
+        var meta = document.querySelector("meta[name='theme-color']");
+        function syncMeta() {
+          meta.setAttribute("content", root.dataset.theme === "light" ? "#f7f2e2" : "#000000");
+        }
+        syncMeta();
+        document.getElementById("theme-toggle").addEventListener("click", function () {
+          root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+          try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+          syncMeta();
+        });
+      })();
+      (function () {
+        var btn = document.getElementById("back-to-top");
+        var hidden = ["opacity-0", "translate-y-2", "pointer-events-none"];
+        function update() {
+          var show = window.scrollY > 600;
+          hidden.forEach(function (c) { btn.classList.toggle(c, ! show); });
+        }
+        window.addEventListener("scroll", update, { passive: true });
+        update();
+        btn.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      })();
+      (function () {
+        document.querySelectorAll(".header-anchor").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var url = location.origin + location.pathname + a.getAttribute("href");
+            navigator.clipboard.writeText(url).catch(function () {});
+            a.setAttribute("data-copied", "");
+            setTimeout(function () { a.removeAttribute("data-copied"); }, 2000);
+          });
+        });
+      })();
+      (function () {
+        const divider = document.getElementById("footer-divider");
+        const egg = document.getElementById("footer-egg");
+        let timer;
+        divider.addEventListener("click", function () {
+          clearTimeout(timer);
+          egg.style.opacity = "1";
+          timer = setTimeout(function () { egg.style.opacity = "0"; }, 2500);
+        });
+      })();
+      (function () {
+        const saved = localStorage.getItem("preferred-lang");
+        const currentLang = document.documentElement.lang;
+        if (! saved) {
+          const browser = navigator.language || "";
+          const preferred = browser.startsWith("pt")
+            ? "pt-BR"
+            : "en";
+          localStorage.setItem("preferred-lang", preferred);
+          if (preferred !== currentLang) {
+            const alt = document.querySelector("link[hreflang='" + preferred + "']");
+            if (alt) {
+              window.location.replace(alt.href);
+              return;
+            }
+          }
+        }
+        document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            localStorage.setItem("preferred-lang", el.dataset.langSwitch);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
