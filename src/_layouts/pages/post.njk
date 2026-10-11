@@ -2,6 +2,16 @@
 layout: base.njk
 ---
 
+{% set tldrPrompt %}Please open this URL with web search and read the full article:
+{{ site.url }}{{ page.url }}
+
+After reading the real content of that article, do the following:
+1) Summarize the 5 most important points and the conclusion.
+2) After the summary, tell the reader what key details, data and insights they are missing by not reading the full article. Be specific enough to make them curious.
+3) Remind them they can keep asking follow-up questions about this article right here in this chat.
+4) Suggest one good follow-up question they could ask as a starter.{% endset %}
+{% set tldrQuery = tldrPrompt | urlencode %}
+
 <article class="prose prose-zinc dark:prose-invert max-w-none">
   <header class="not-prose mb-10 pb-8 border-b border-zinc-800">
     <h1 class="text-3xl font-bold text-white mb-4 leading-tight tracking-tight">{{ title }}</h1>
@@ -9,7 +19,28 @@ layout: base.njk
       <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate(lang) }}</time>
       <span class="text-zinc-700" aria-hidden="true">·</span>
       <span class="text-zinc-400">{{ site.name }}</span>
+      <span class="text-zinc-700" aria-hidden="true">·</span>
+      <details class="tldr relative" id="tldr">
+        <summary title="{{ 'post.tldrTitle' | t(lang) }}" class="list-none cursor-pointer select-none text-zinc-300 underline underline-offset-4 decoration-zinc-600 hover:text-white hover:decoration-zinc-400 transition-colors">TL;DR</summary>
+        <div class="absolute left-0 top-full mt-2 z-40 min-w-48 py-1.5 rounded-lg border border-zinc-800 bg-zinc-900 shadow-lg">
+          <p class="px-3 pt-1 pb-2 text-xs text-zinc-500">{{ "post.tldrHint" | t(lang) }}</p>
+          <a href="https://claude.ai/new?q={{ tldrQuery }}" target="_blank" rel="noopener" class="block px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">Claude</a>
+          <a href="https://chatgpt.com/?q={{ tldrQuery }}" target="_blank" rel="noopener" class="block px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">ChatGPT</a>
+          <a href="https://grok.com/?q={{ tldrQuery }}" target="_blank" rel="noopener" class="block px-3 py-1.5 text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">Grok</a>
+        </div>
+      </details>
     </div>
   </header>
   {{ content | safe }}
 </article>
+<script>
+  (function () {
+    var tldr = document.getElementById("tldr");
+    document.addEventListener("click", function (e) {
+      if (tldr.open && ! tldr.contains(e.target)) tldr.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") tldr.open = false;
+    });
+  })();
+</script>

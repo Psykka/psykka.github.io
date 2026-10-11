@@ -48,5 +48,9 @@
   },
   "footer": {
     "rights": "All Rights Reserved"
+  },
+  "post": {
+    "tldrHint": "Summarize this post with",
+    "tldrTitle": "Summarize with AI"
   }
 }

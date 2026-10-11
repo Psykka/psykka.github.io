@@ -48,5 +48,9 @@
   },
   "footer": {
     "rights": "Todos os direitos reservados"
+  },
+  "post": {
+    "tldrHint": "Resumir este post com",
+    "tldrTitle": "Resumir com IA"
   }
 }
